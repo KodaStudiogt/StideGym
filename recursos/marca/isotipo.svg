@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="isotipo-titulo">
+  <title id="isotipo-titulo">StideGym</title>
+  <!--
+    Isotipo StideGym: «dos zancadas». Propuesta de Diseño de marca, Koda Studio (v0.1, pendiente de aprobación del cliente).
+    Retícula de 64 x 64. Unidad x = 12 (ancho de cada barra). Las dos barras tienen la misma inclinación (1 en horizontal por 3 en vertical)
+    y la misma separación horizontal (6). La segunda barra es casi el doble de alta: el segundo paso es más largo.
+    Uso: favicon (16 y 32 px), icono de app (180 px), avatar de WhatsApp (640 px; las barras caben en el recorte circular).
+    Colores (tokens en marca/tokens.css):
+      placa       #15171C  ‑‑palette-carbon
+      barra corta #F4F2EE  ‑‑palette-tiza
+      barra larga #FF6B2C  ‑‑palette-chispa   (6.31:1 sobre la placa)
+    Si se corrige el nombre a «StrideGym», cambie solo el <title>.
+  -->
+  <rect width="64" height="64" rx="12" fill="#15171C"/>
+  <polygon points="11,49 23,49 29,31 17,31" fill="#F4F2EE"/>
+  <polygon points="29,49 41,49 52.33,15 40.33,15" fill="#FF6B2C"/>
+</svg>
