@@ -1,0 +1,10 @@
+# Lo que no se publica en Vercel (el sitio es estático: se sirve tal cual el repo)
+docs/
+supabase/
+*.md
+.claude/
+.github/
+graphify-out/
+marca/
+node_modules/
+.env*

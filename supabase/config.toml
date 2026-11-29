@@ -1,0 +1,9 @@
+# Configuración de Supabase CLI para StideGym.
+# La completa desarrollo-backend (supabase init / supabase link). No contiene secretos:
+# los secretos viven en `supabase secrets set` (remoto) y en supabase/functions/.env (local, ignorado por git).
+project_id = "stidegym"
+
+# TODO (backend): webhook-pago la llama Recurrente sin JWT de Supabase y valida su propia firma,
+# así que probablemente necesite:
+# [functions.webhook-pago]
+# verify_jwt = false

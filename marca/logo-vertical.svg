@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 112" width="200" height="112" role="img" aria-labelledby="logo-v-titulo">
+  <title id="logo-v-titulo">StideGym</title>
+  <!--
+    Logo vertical StideGym (isotipo arriba, nombre centrado debajo), versión positiva para fondos claros.
+    Propuesta de Diseño de marca, Koda Studio (v0.1, pendiente de aprobación del cliente).
+
+    NOMBRE SIN CONFIRMAR («StideGym» o «StrideGym»): el nombre está en un único <text id="nombre">, centrado con
+    text-anchor="middle", así que al cambiarlo sigue centrado. Cambie también el <title>.
+
+    PRODUCCIÓN: vectorice el nombre con Google Fonts «Archivo» ExtraBold (800), anchura 100, tracking -0.01em,
+    cuerpo 32, centrado en x = 100, línea base en y = 104. Ajuste el viewBox si el ancho cambia.
+
+    Retícula: isotipo de 64 centrado (x = 68). Separación isotipo-nombre de unos 16 hasta la altura de mayúsculas.
+    Área de seguridad (fuera del viewBox): 24 por lado. Tamaño mínimo: 72 px de alto en pantalla.
+  -->
+  <g id="isotipo" transform="translate(68 0)">
+    <rect width="64" height="64" rx="12" fill="#15171C"/>
+    <polygon points="11,49 23,49 29,31 17,31" fill="#F4F2EE"/>
+    <polygon points="29,49 41,49 52.33,15 40.33,15" fill="#FF6B2C"/>
+  </g>
+  <text id="nombre" x="100" y="104" text-anchor="middle" fill="#15171C" font-family="'Arial Black', 'Helvetica Neue', Arial, system-ui, sans-serif" font-size="32" font-weight="900" letter-spacing="-0.4">StideGym</text>
+</svg>
