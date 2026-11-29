@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es-GT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StideGym · Muestra de identidad (propuesta v0.1)</title>
+<!-- Página de muestra: no va a producción. Carga Google Fonts y lleva CSS en línea a propósito. -->
+<link rel="icon" href="isotipo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 1.5; color: var(--color-text); background: var(--color-bg); }
+  .band { padding: 56px 16px; }
+  .band--dark { background: var(--color-band-dark); color: var(--color-text-inverse); }
+  .band--light { background: var(--color-bg); }
+  .band--light-alt { background: var(--color-surface-alt); }
+  .band--accent { background: var(--color-accent); color: var(--color-accent-contrast); text-align: center; }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  .label { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.2; margin: 0 0 4px; }
+  .band--dark .label { color: var(--color-accent-on-dark); }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 800; margin: 0 0 16px; }
+  h1 { font-size: clamp(2.5rem, 1.62rem + 3.76vw, 4.5rem); line-height: 0.95; letter-spacing: -0.03em; text-align: center; }
+  h2 { font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem); line-height: 1.1; letter-spacing: -0.01em; }
+  .center { text-align: center; }
+  .muted { color: var(--color-text-muted); }
+  .band--dark .muted { color: var(--color-text-inverse-muted); }
+
+  .logos { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .tile { border: 1px solid var(--color-border); border-radius: 10px; padding: 32px; display: grid; place-items: center; min-height: 180px; }
+  .tile--light { background: var(--color-surface); }
+  .tile--dark { background: var(--color-band-dark); border-color: var(--color-band-dark); }
+  .tile img { max-width: 100%; height: auto; }
+  .tile figcaption { margin-top: 12px; }
+  .sizes { display: flex; gap: 24px; align-items: end; flex-wrap: wrap; }
+
+  .swatches { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .sw { border: 1px solid var(--color-border); border-radius: 8px; overflow: hidden; background: var(--color-surface); }
+  .sw__chip { height: 88px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 28px; }
+  .sw__body { padding: 12px; font-size: 14px; line-height: 1.4; }
+  .sw__body strong { display: block; font-size: 16px; }
+
+  table { border-collapse: collapse; width: 100%; background: var(--color-surface); font-size: 15px; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--color-border); vertical-align: middle; }
+  td.num { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .demo { display: inline-block; padding: 4px 10px; border-radius: 4px; font-weight: 700; }
+
+  .type-row { padding: 16px 0; border-bottom: 1px solid var(--color-border); }
+
+  .shop { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }
+  .card { position: relative; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 10px; overflow: hidden; max-width: 300px; }
+  .card:hover { border-color: var(--color-border-strong); }
+  .card__img { position: relative; aspect-ratio: 1 / 1; background: var(--color-surface-alt); display: grid; place-items: center; padding: 12px; }
+  .badge { position: absolute; top: 8px; left: 8px; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 8px; border-radius: 4px; line-height: 1.2; }
+  .badge--sale { background: var(--color-badge-sale-bg); color: var(--color-badge-sale-text); }
+  .badge--out { background: var(--color-badge-out-bg); color: var(--color-badge-out-text); }
+  .badge--new { background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-text); }
+  .card__body { padding: 16px; }
+  .card__name { font-weight: 500; margin: 0 0 4px; }
+  .card__name a { color: inherit; text-decoration: none; }
+  .card__name a::after { content: ""; position: absolute; inset: 0; }
+  .card:focus-within { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .card__name a:focus { outline: none; }
+  .price { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 8px 0 0; }
+  .price s { font-size: 16px; font-weight: 400; color: var(--color-text-muted); margin-left: 8px; }
+
+  .actions { display: grid; gap: 12px; max-width: 360px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 4px; font: 700 16px/1 var(--font-body); text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+  .btn--lg { min-height: 52px; }
+  .btn--primary { background: var(--color-accent); color: var(--color-accent-contrast); }
+  .btn--primary:hover { background: var(--color-text); }
+  .btn--ghost { background: transparent; color: var(--color-text); border-color: var(--color-text); }
+  .btn--on-accent { background: var(--color-text); color: var(--palette-blanco); }
+  .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .band--dark .btn:focus-visible, .band--accent .btn:focus-visible { outline-color: var(--color-focus-inverse); }
+  .btn svg { width: 24px; height: 24px; flex: none; }
+  .fab { width: 56px; height: 56px; border-radius: 12px; display: grid; place-items: center; background: var(--color-whatsapp-bg); color: var(--color-whatsapp-glyph); }
+  .fab svg { width: 24px; height: 24px; }
+  .fab--b { background: #25D366; color: var(--palette-carbon); } /* opción B, solo muestra */
+  .fabs { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .note { font-size: 14px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Glifo GENÉRICO de chat. Marcador de posición: no es el logotipo de WhatsApp.
+       Si se usa el glifo oficial, hay que seguir las normas de marca de WhatsApp y sustituir este símbolo. -->
+  <symbol id="glifo-chat" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 7.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm5 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm5 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" transform="translate(0 1)"/>
+  </symbol>
+</svg>
+
+<header class="band band--dark">
+  <div class="wrap center">
+    <p class="label">Tienda en línea · StideGym · propuesta de identidad v0.1</p>
+    <h1>Suplementos para su siguiente paso</h1>
+    <p class="muted">Envíos a toda Guatemala. Pague con tarjeta de forma segura.</p>
+  </div>
+</header>
+
+<main>
+<section class="band band--light" aria-labelledby="t-logos">
+  <div class="wrap">
+    <p class="label">01 · Logotipo</p>
+    <h2 id="t-logos">Logo sobre claro y sobre oscuro</h2>
+    <div class="logos">
+      <figure class="tile tile--light" style="margin:0"><img src="logo-horizontal.svg" alt="StideGym" width="320" height="64"><figcaption class="label muted">logo-horizontal.svg</figcaption></figure>
+      <figure class="tile tile--dark" style="margin:0"><img src="logo-negativo.svg" alt="StideGym" width="320" height="64"><figcaption class="label" style="color:var(--color-text-inverse-muted)">logo-negativo.svg</figcaption></figure>
+      <figure class="tile tile--light" style="margin:0"><img src="logo-vertical.svg" alt="StideGym" width="200" height="112"><figcaption class="label muted">logo-vertical.svg</figcaption></figure>
+      <figure class="tile tile--light" style="margin:0">
+        <div class="sizes">
+          <img src="isotipo.svg" alt="StideGym, isotipo a 64 px" width="64" height="64">
+          <img src="isotipo.svg" alt="StideGym, isotipo a 32 px" width="32" height="32">
+          <img src="isotipo.svg" alt="StideGym, isotipo a 16 px" width="16" height="16">
+        </div>
+        <figcaption class="label muted">isotipo.svg · 64 / 32 / 16 px</figcaption>
+      </figure>
+      <figure class="tile tile--dark" style="margin:0">
+        <img src="isotipo.svg" alt="StideGym, isotipo como avatar circular" width="96" height="96" style="border-radius:50%">
+        <figcaption class="label" style="color:var(--color-text-inverse-muted)">Avatar de WhatsApp (recorte circular)</figcaption>
+      </figure>
+      <figure class="tile tile--light" style="margin:0">
+        <img src="logo-horizontal.svg" alt="StideGym, logo en cabecera móvil" height="28" width="140">
+        <figcaption class="label muted">Cabecera móvil · 28 px de alto</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band band--light-alt" aria-labelledby="t-paleta">
+  <div class="wrap">
+    <p class="label">02 · Color</p>
+    <h2 id="t-paleta">Paleta</h2>
+    <div class="swatches">
+      <div class="sw"><div class="sw__chip" style="background:var(--palette-carbon);color:var(--palette-tiza)">Aa</div><div class="sw__body"><strong>Carbón</strong>#15171C · primario</div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--palette-brasa);color:var(--palette-blanco)">Aa</div><div class="sw__body"><strong>Brasa</strong>#C2410C · acento</div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--palette-carbon);color:var(--palette-chispa)">Aa</div><div class="sw__body"><strong>Chispa</strong>#FF6B2C · acento sobre oscuro</div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--palette-tiza);color:var(--palette-carbon)">Aa</div><div class="sw__body"><strong>Tiza</strong>#F4F2EE · fondo</div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--palette-blanco);color:var(--palette-carbon)">Aa</div><div class="sw__body"><strong>Blanco</strong>#FFFFFF · superficie</div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--palette-arena);color:var(--palette-carbon)">Aa</div><div class="sw__body"><strong>Arena</strong>#E7E4DE · fondo alterno, foto</div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--palette-linea);color:var(--palette-carbon)">Aa</div><div class="sw__body"><strong>Línea</strong>#DCD8D0 · divisores</div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--palette-grafito);color:var(--palette-blanco)">Aa</div><div class="sw__body"><strong>Grafito</strong>#78736A · bordes de control</div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--palette-piedra);color:var(--palette-blanco)">Aa</div><div class="sw__body"><strong>Piedra</strong>#57534C · texto secundario</div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--palette-carbon);color:var(--palette-niebla)">Aa</div><div class="sw__body"><strong>Niebla</strong>#A8A39A · secundario sobre oscuro</div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--palette-rojo);color:var(--palette-blanco)">Aa</div><div class="sw__body"><strong>Rojo</strong>#B42318 · error</div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--palette-verde);color:var(--palette-blanco)">Aa</div><div class="sw__body"><strong>Verde</strong>#1E6B34 · éxito</div></div>
+    </div>
+
+    <h2 style="margin-top:40px">Contraste de las combinaciones en uso</h2>
+    <table>
+      <thead><tr><th scope="col">Muestra</th><th scope="col">Texto o elemento / fondo</th><th scope="col">Ratio</th><th scope="col">Resultado</th></tr></thead>
+      <tbody>
+        <tr><td><span class="demo" style="background:var(--palette-tiza);color:var(--palette-carbon)">Texto</span></td><td>Carbón / Tiza</td><td class="num">16.04:1</td><td>AA y AAA</td></tr>
+        <tr><td><span class="demo" style="background:var(--palette-blanco);color:var(--palette-carbon);border:1px solid var(--palette-linea)">Texto</span></td><td>Carbón / Blanco</td><td class="num">17.93:1</td><td>AA y AAA</td></tr>
+        <tr><td><span class="demo" style="background:var(--palette-arena);color:var(--palette-carbon)">Texto</span></td><td>Carbón / Arena</td><td class="num">14.13:1</td><td>AA y AAA</td></tr>
+        <tr><td><span class="demo" style="background:var(--palette-tiza);color:var(--palette-piedra)">Q 260.00</span></td><td>Piedra / Tiza · Blanco · Arena</td><td class="num">6.84 · 7.65 · 6.03</td><td>AA</td></tr>
+        <tr><td><span class="demo" style="background:var(--palette-carbon);color:var(--palette-tiza)">Texto</span></td><td>Tiza / Carbón</td><td class="num">16.04:1</td><td>AA y AAA</td></tr>
+        <tr><td><span class="demo" style="background:var(--palette-carbon);color:var(--palette-niebla)">Texto</span></td><td>Niebla / Carbón</td><td class="num">7.15:1</td><td>AA (AAA desde 7:1)</td></tr>
+        <tr><td><span class="demo" style="background:var(--palette-carbon);color:var(--palette-chispa)">ETIQUETA</span></td><td>Chispa / Carbón</td><td class="num">6.31:1</td><td>AA</td></tr>
+        <tr><td><span class="demo" style="background:var(--palette-brasa);color:var(--palette-blanco)">Botón</span></td><td>Blanco / Brasa</td><td class="num">5.18:1</td><td>AA</td></tr>
+        <tr><td><span class="demo" style="background:var(--palette-tiza);color:var(--palette-brasa)">Enlace</span></td><td>Brasa / Tiza · Blanco</td><td class="num">4.63 · 5.18</td><td>AA</td></tr>
+        <tr><td><span class="demo" style="background:var(--palette-arena);color:var(--palette-brasa)">Enlace</span></td><td>Brasa / Arena</td><td class="num">4.08:1</td><td>No como texto. Sí como UI (3:1)</td></tr>
+        <tr><td><span class="demo" style="background:var(--palette-carbon);color:var(--palette-blanco)">Botón</span></td><td>Blanco / Carbón (hover y botón en band--accent)</td><td class="num">17.93:1</td><td>AA y AAA</td></tr>
+        <tr><td><span class="demo" style="background:var(--palette-brasa);color:var(--palette-carbon)">Borde</span></td><td>Carbón / Brasa (foco y límite de botón)</td><td class="num">3.46:1</td><td>UI 3:1. No para texto</td></tr>
+        <tr><td><span class="demo" style="background:var(--palette-blanco);color:var(--palette-grafito);border:1px solid var(--palette-grafito)">Borde</span></td><td>Grafito / Blanco · Tiza · Arena</td><td class="num">4.71 · 4.21 · 3.71</td><td>UI 3:1</td></tr>
+        <tr><td><span class="demo" style="background:var(--palette-blanco);color:var(--palette-rojo);border:1px solid var(--palette-linea)">Error</span></td><td>Rojo / Blanco · Tiza</td><td class="num">6.57 · 5.88</td><td>AA</td></tr>
+        <tr><td><span class="demo" style="background:var(--palette-blanco);color:var(--palette-verde);border:1px solid var(--palette-linea)">Listo</span></td><td>Verde / Blanco · Tiza</td><td class="num">6.55 · 5.86</td><td>AA</td></tr>
+        <tr><td><span class="demo" style="background:var(--palette-blanco);color:var(--palette-chispa);border:1px solid var(--palette-linea)">Prohibido</span></td><td>Chispa / Blanco</td><td class="num">2.84:1</td><td>No cumple: Chispa nunca sobre claro</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band band--light" aria-labelledby="t-tipo">
+  <div class="wrap">
+    <p class="label">03 · Tipografía</p>
+    <h2 id="t-tipo">Archivo, Inter y JetBrains Mono</h2>
+    <div class="type-row"><p class="label muted">Display · Archivo ExtraBold 800</p><p style="font-family:var(--font-display);font-weight:800;font-size:56px;line-height:0.95;letter-spacing:-0.03em;margin:0">Un paso más, todos los días</p></div>
+    <div class="type-row"><p class="label muted">H2 · Archivo ExtraBold 800</p><p style="font-family:var(--font-display);font-weight:800;font-size:36px;line-height:1.1;letter-spacing:-0.01em;margin:0">Compre por objetivo</p></div>
+    <div class="type-row"><p class="label muted">Cuerpo · Inter 400 / 500 / 700</p><p style="margin:0;font-size:18px;max-width:60ch">Elija su proteína, su creatina o su pre-entreno y recójalo en el gimnasio o reciba el envío en su casa. <strong>Q240.00</strong> <span class="muted">· 33 porciones</span></p></div>
+    <div class="type-row"><p class="label muted">Etiqueta · JetBrains Mono 500, 12 px, mayúsculas</p><p class="label" style="margin:0">Objetivo 01 · Ganar masa</p></div>
+  </div>
+</section>
+
+<section class="band band--light-alt" aria-labelledby="t-tienda">
+  <div class="wrap">
+    <p class="label">04 · En la tienda</p>
+    <h2 id="t-tienda">Tarjeta de producto y botones</h2>
+    <div class="shop">
+      <article class="card">
+        <div class="card__img">
+          <span class="badge badge--sale">Oferta</span>
+          <!-- Envase genérico dibujado para la muestra. En la tienda va la foto real del producto sobre Arena. -->
+          <svg viewBox="0 0 120 140" width="60%" aria-hidden="true">
+            <rect x="22" y="10" width="76" height="18" rx="4" fill="#15171C"/>
+            <rect x="14" y="26" width="92" height="108" rx="10" fill="#15171C"/>
+            <rect x="14" y="58" width="92" height="40" fill="#78736A"/>
+          </svg>
+        </div>
+        <div class="card__body">
+          <p class="label muted">Proteína whey</p>
+          <h3 class="card__name" style="font-family:var(--font-body);font-size:16px;font-weight:500;line-height:1.4"><a href="#t-tienda">Whey Protein 33 Servidas</a></h3>
+          <p class="muted" style="margin:0">1 tamaño · 2 sabores</p>
+          <p class="price">Q240.00 <s><span class="visually-hidden">Precio anterior: </span>Q260.00</s></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__img">
+          <span class="badge badge--out">Agotado</span>
+          <svg viewBox="0 0 120 140" width="60%" aria-hidden="true" style="opacity:0.6">
+            <rect x="22" y="10" width="76" height="18" rx="4" fill="#15171C"/>
+            <rect x="14" y="26" width="92" height="108" rx="10" fill="#15171C"/>
+            <rect x="14" y="58" width="92" height="40" fill="#78736A"/>
+          </svg>
+        </div>
+        <div class="card__body">
+          <p class="label muted">Proteína hidrolizada</p>
+          <h3 class="card__name" style="font-family:var(--font-body);font-size:16px;font-weight:500;line-height:1.4"><a href="#t-tienda">Nebula Hidrolized 1 kg 26 Serv.</a></h3>
+          <p class="muted" style="margin:0">Agotado · le avisamos cuando vuelva</p>
+          <p class="price" style="font-size:16px">Precio por confirmar</p>
+        </div>
+      </article>
+
+      <div class="actions">
+        <p class="label">Ficha de producto</p>
+        <button class="btn btn--primary btn--lg" type="button">Agregar al carrito</button>
+        <a class="btn btn--ghost" href="#t-tienda" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#glifo-chat"/></svg>Consultar por WhatsApp<span class="visually-hidden"> (se abre en WhatsApp)</span>
+        </a>
+        <p class="label" style="margin-top:24px">Botón flotante</p>
+        <div class="fabs">
+          <a class="fab" href="#t-tienda" aria-label="Escríbanos por WhatsApp (se abre en WhatsApp)"><svg aria-hidden="true"><use href="#glifo-chat"/></svg></a>
+          <span class="note">Recomendado: Brasa + glifo blanco, 5.18:1</span>
+        </div>
+        <div class="fabs">
+          <a class="fab fab--b" href="#t-tienda" aria-label="Escríbanos por WhatsApp, opción B (se abre en WhatsApp)"><svg aria-hidden="true"><use href="#glifo-chat"/></svg></a>
+          <span class="note">Opción B, si exigen el verde: glifo Carbón, 9.04:1</span>
+        </div>
+        <p class="note muted">El glifo es un marcador genérico de chat, no el logotipo de WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--accent" aria-labelledby="t-wa">
+  <div class="wrap">
+    <p class="label">Asesoría</p>
+    <h2 id="t-wa">¿No sabe qué le conviene?</h2>
+    <p>Cuéntenos su objetivo y le recomendamos.</p>
+    <a class="btn btn--on-accent" href="#t-wa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#glifo-chat"/></svg>Escribir por WhatsApp<span class="visually-hidden"> (se abre en WhatsApp)</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="band band--dark">
+  <div class="wrap center">
+    <img src="logo-negativo.svg" alt="StideGym" width="180" height="36">
+    <p class="muted">© 2026 StideGym · Propuesta de identidad de Koda Studio, pendiente de aprobación</p>
+  </div>
+</footer>
+</body>
+</html>

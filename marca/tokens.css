@@ -1,0 +1,88 @@
+/*
+ * StideGym: tokens de marca (propuesta v0.1, Diseño de marca, Koda Studio, 2026-11-29)
+ * Pendiente de aprobación del cliente. Detalle y justificación en docs/marca.md.
+ *
+ * Dos capas, como define docs/ux.md §4:
+ *   1. --palette-*  valores crudos de la marca. Solo se definen aquí; ningún componente los usa.
+ *   2. --color-* / --font-*  tokens semánticos. Son lo único que consumen los componentes.
+ * Este bloque se copia tal cual en css/base/variables.css cuando se apruebe.
+ *
+ * Contrastes: luminancia relativa WCAG 2.x. "AA" = 4.5:1 para texto, 3:1 para UI y texto grande.
+ */
+
+:root {
+  /* ---------- Capa 1: paleta de marca ---------- */
+
+  /* Primario: Carbón. Texto, band--dark, pie, placa del isotipo. */
+  --palette-carbon: #15171C;
+
+  /* Acento: Brasa. Botón principal, band--accent, enlaces, insignia OFERTA, botón de WhatsApp. */
+  --palette-brasa: #C2410C;
+
+  /* Acento sobre oscuro: Chispa. Solo sobre Carbón (etiquetas, detalles, barra larga del isotipo). Nunca sobre claro. */
+  --palette-chispa: #FF6B2C;
+
+  /* Neutros cálidos */
+  --palette-blanco: #FFFFFF;  /* superficie de tarjetas y campos */
+  --palette-tiza:   #F4F2EE;  /* fondo base, texto sobre oscuro */
+  --palette-arena:  #E7E4DE;  /* band--light-alt, fondo de foto de producto, esqueletos */
+  --palette-linea:  #DCD8D0;  /* divisores (decorativo) */
+  --palette-grafito:#78736A;  /* bordes de campos, chips y contador */
+  --palette-piedra: #57534C;  /* texto secundario, precio tachado */
+  --palette-niebla: #A8A39A;  /* texto secundario sobre Carbón */
+
+  /* Estados */
+  --palette-rojo:  #B42318;   /* error */
+  --palette-verde: #1E6B34;   /* éxito */
+
+  /* ---------- Capa 2: tokens semánticos (docs/ux.md §4.1) ---------- */
+
+  --color-bg:                 var(--palette-tiza);     /* carbon sobre bg 16.04:1 */
+  --color-surface:            var(--palette-blanco);   /* carbon sobre surface 17.93:1 */
+  --color-surface-alt:        var(--palette-arena);    /* carbon sobre surface-alt 14.13:1 */
+  --color-band-dark:          var(--palette-carbon);
+
+  --color-accent:             var(--palette-brasa);    /* como texto: 4.63:1 sobre bg, 5.18:1 sobre surface. NO como texto sobre surface-alt (4.08:1) */
+  --color-accent-contrast:    var(--palette-blanco);   /* sobre accent 5.18:1 */
+  --color-accent-on-dark:     var(--palette-chispa);   /* token añadido: acento sobre band-dark, 6.31:1 */
+
+  --color-text:               var(--palette-carbon);
+  --color-text-muted:         var(--palette-piedra);   /* 6.84 bg / 7.65 surface / 6.03 surface-alt */
+  --color-text-inverse:       var(--palette-tiza);     /* sobre band-dark 16.04:1 */
+  --color-text-inverse-muted: var(--palette-niebla);   /* sobre band-dark 7.15:1 */
+
+  --color-border:             var(--palette-linea);    /* decorativo, sin mínimo */
+  --color-border-strong:      var(--palette-grafito);  /* 4.71 surface / 4.21 bg / 3.71 surface-alt */
+
+  --color-focus:              var(--palette-carbon);   /* 16.04 bg, 17.93 surface, 3.46 contra botón accent */
+  --color-focus-inverse:      var(--palette-tiza);     /* 16.04 band-dark, 4.63 contra botón accent */
+
+  --color-error:              var(--palette-rojo);     /* 6.57 surface / 5.88 bg */
+  --color-success:            var(--palette-verde);    /* 6.55 surface / 5.86 bg */
+
+  --color-skeleton:           var(--palette-arena);
+  --color-scrim:              rgb(21 23 28 / 0.6);     /* Carbón al 60 %, plano, sin desenfoque */
+
+  /* Insignias (docs/ux.md §4.10) */
+  --color-badge-sale-bg:      var(--palette-brasa);    /* OFERTA: blanco sobre Brasa 5.18:1 */
+  --color-badge-sale-text:    var(--palette-blanco);
+  --color-badge-out-bg:       var(--palette-carbon);   /* AGOTADO: blanco sobre Carbón 17.93:1 */
+  --color-badge-out-text:     var(--palette-blanco);
+
+  /* WhatsApp (opción recomendada: colores de la marca) */
+  --color-whatsapp-bg:        var(--color-accent);         /* glifo blanco 5.18:1 */
+  --color-whatsapp-glyph:     var(--color-accent-contrast);
+  /* Opción B, solo si el gimnasio exige el verde de WhatsApp: fondo #25D366 y glifo var(--palette-carbon) = 9.04:1.
+     No se define como token para que nadie la use por defecto. */
+
+  /* ---------- Tipografía (Google Fonts, licencia OFL) ---------- */
+  --font-display: "Archivo", system-ui, sans-serif;   /* titulares y nombre del logo, 800 */
+  --font-body:    "Inter", system-ui, sans-serif;     /* texto, botones, precios (tabular-nums), 400/500/700 */
+  --font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; /* etiquetas, 500 */
+
+  /* ---------- Logo ---------- */
+  --logo-h-header:     28px;  /* cabecera móvil (56 px): deja 14 px arriba y abajo, más que el área de seguridad (10.5 px) */
+  --logo-h-header-lg:  36px;  /* cabecera escritorio (72 px) */
+  --logo-h-min:        24px;  /* mínimo del logo horizontal */
+  --logo-clear:        0.375; /* área de seguridad = 0.375 × alto del isotipo */
+}
