@@ -1,4 +1,4 @@
-// Carrito en localStorage, tratado como dato NO confiable (docs/seguridad.md S-33).
+// Carrito en localStorage, tratado como dato NO confiable (docs/desarrollo/seguridad.md S-33).
 // Solo guarda [{ variante_id, cantidad }] con versión de esquema. Nunca precios:
 // el precio que se muestra se toma siempre del catálogo recién leído (resolverCarrito).
 import { MAXIMO_LINEAS, MAXIMO_POR_LINEA } from '../configuracion/tienda.js';
@@ -92,7 +92,7 @@ export function restaurar(linea, posicion) {
 
 /**
  * Cruza el carrito con el catálogo. Precio, máximo y disponibilidad salen del catálogo.
- * Corrige el almacenamiento si algo cambió y devuelve los avisos de docs/ux.md §2.4.
+ * Corrige el almacenamiento si algo cambió y devuelve los avisos de docs/diseno/ux.md §2.4.
  */
 export async function resolverCarrito() {
   const guardadas = leerLineas();

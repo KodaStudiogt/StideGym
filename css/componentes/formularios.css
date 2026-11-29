@@ -1,4 +1,4 @@
-/* Campos, selectores, casillas, mosaicos, selector de variante y contador (docs/ux.md §3.4, §4.6, §4.7, §4.10). */
+/* Campos, selectores, casillas, mosaicos, selector de variante y contador (docs/diseno/ux.md §3.4, §4.6, §4.7, §4.10). */
 fieldset { min-width: 0; padding: 0; border: 0; }
 legend { padding: 0; }
 

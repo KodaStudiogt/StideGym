@@ -1,4 +1,4 @@
-/* Hojas inferiores, panel lateral, menú y filtros con <dialog> (docs/ux.md §3.2 y §4.10). */
+/* Hojas inferiores, panel lateral, menú y filtros con <dialog> (docs/diseno/ux.md §3.2 y §4.10). */
 dialog.hoja {
   width: 100%;
   max-width: 100%;

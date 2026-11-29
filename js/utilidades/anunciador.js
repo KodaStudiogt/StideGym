@@ -1,4 +1,4 @@
-// Región global de anuncios (docs/ux.md §3.5): un único role="status" por página.
+// Región global de anuncios (docs/diseno/ux.md §3.5): un único role="status" por página.
 import { SELECTORES } from '../configuracion/selectores.js';
 
 let temporizador = null;

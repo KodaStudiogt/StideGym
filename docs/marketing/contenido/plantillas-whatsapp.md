@@ -1,9 +1,9 @@
 # Plantillas de WhatsApp y mensajes prellenados: Tienda StideGym
 
 Versión 0.1 · 29 de noviembre de 2026 · Contenido y SEO, Koda Studio.
-**Estado: BORRADOR.** Antes de enviar las plantillas a Meta: aprobación del titular del gimnasio (`operaciones.md` §3.5) y revisión de Legal de los textos que hablan de pagos y de la baja (`catalogo-propuesto.md` §7).
+**Estado: BORRADOR.** Antes de enviar las plantillas a Meta: aprobación del titular del gimnasio (`cronograma-y-flujo.md` §3.5) y revisión de Legal de los textos que hablan de pagos y de la baja (`catalogo-propuesto.md` §7).
 
-Base: `docs/operaciones.md` §3.4 a §3.6 (opción A: número dedicado para la API y número aparte para consultas), `docs/seguridad.md` S-23 a S-26 (opt-in, «BAJA», variables), `docs/legal/aviso-de-privacidad.md` §6, `docs/ux.md` §1.3 y `docs/marca.md` §2.
+Base: `docs/operaciones/cronograma-y-flujo.md` §3.4 a §3.6 (opción A: número dedicado para la API y número aparte para consultas), `docs/desarrollo/seguridad.md` S-23 a S-26 (opt-in, «BAJA», variables), `docs/legal/aviso-de-privacidad.md` §6, `docs/diseno/ux.md` §1.3 y `docs/diseno/marca.md` §2.
 
 Marcadores que se sustituyen **antes** de enviar las plantillas a aprobación (son texto fijo, no variables): `[DOMINIO]`, `[NÚMERO DE CONSULTAS]` (formato `502XXXXXXXX` en los enlaces y `+502 XXXX XXXX` en el texto), `[HORARIO DE ATENCIÓN]`, `[DIRECCIÓN DEL GIMNASIO]`, `[ENLACE DE MAPA]`, `[DÍAS DE RESGUARDO]`.
 
@@ -13,8 +13,8 @@ Marcadores que se sustituyen **antes** de enviar las plantillas a aprobación (s
 
 Revisar contra las pautas vigentes de Meta antes de enviarlas **[VERIFICAR]**: las cambia a menudo.
 
-1. **Solo información del pedido.** Nada de ofertas, descuentos, «siga comprando», productos recomendados ni emojis de celebración. Si una plantilla de utilidad tiene tono promocional, Meta la reclasifica como marketing o la rechaza (`operaciones.md` §3.5).
-2. **Idioma:** `es` (español). Si el WhatsApp Manager solo ofrece variantes regionales, `es_MX` (`operaciones.md` §3.5).
+1. **Solo información del pedido.** Nada de ofertas, descuentos, «siga comprando», productos recomendados ni emojis de celebración. Si una plantilla de utilidad tiene tono promocional, Meta la reclasifica como marketing o la rechaza (`cronograma-y-flujo.md` §3.5).
+2. **Idioma:** `es` (español). Si el WhatsApp Manager solo ofrece variantes regionales, `es_MX` (`cronograma-y-flujo.md` §3.5).
 3. **Variables numeradas** `{{1}}`, `{{2}}`… en orden, cada una con un ejemplo. El cuerpo no empieza ni termina con una variable y no hay dos variables seguidas sin texto entre ellas.
 4. **Límites:** encabezado de texto, 60 caracteres; cuerpo, 1024; pie, 60 y sin variables; texto de botón, 25.
 5. **Botón de URL:** la parte variable solo puede ir al final de la URL y el dominio es fijo.
@@ -37,7 +37,7 @@ Pie común para las plantillas al cliente (44 caracteres), coherente con `aviso-
 | Nombre | `pedido_confirmado` |
 | Categoría | Utility (utilidad) |
 | Idioma | `es` |
-| Cuándo se envía | Cuando el webhook firmado de Recurrente marca el pedido como PAGADO (`operaciones.md` §4.1). Nunca desde la página de confirmación |
+| Cuándo se envía | Cuando el webhook firmado de Recurrente marca el pedido como PAGADO (`cronograma-y-flujo.md` §4.1). Nunca desde la página de confirmación |
 | Encabezado (texto) | Pedido confirmado |
 
 **Cuerpo:**
@@ -138,7 +138,7 @@ La empresa de mensajería puede llamarle para coordinar la entrega. Si tiene una
 | `{{4}}` | Número de guía | GT123456789 |
 | Botón `{{1}}` | Número de guía | GT123456789 |
 
-> El courier no está elegido (`operaciones.md` §2, punto 16). Si no tiene página de rastreo con la guía en la URL, se quita el botón. Si se trabaja con varios couriers, hace falta una plantilla por courier (el dominio del botón es fijo) o quitar el botón.
+> El courier no está elegido (`cronograma-y-flujo.md` §2, punto 16). Si no tiene página de rastreo con la guía en la URL, se quita el botón. Si se trabaja con varios couriers, hace falta una plantilla por courier (el dominio del botón es fijo) o quitar el botón.
 > Opcional: añadir el plazo estimado como variable `{{5}}` («Plazo estimado: {{5}}.») cuando el gimnasio defina los plazos.
 
 ---
@@ -172,7 +172,7 @@ Si quiere intentarlo de nuevo, vuelva a la tienda desde el mismo dispositivo: su
 | `{{1}}` | Primer nombre | Ana |
 | `{{2}}` | Número de pedido | 1024 |
 
-> **Decisión pendiente (Titular + DEV + Legal).** Esta plantilla contradice `operaciones.md` §4.3, que dice que con el pago rechazado «no se envía WhatsApp». Hay que decidir si se envía.
+> **Decisión pendiente (Titular + DEV + Legal).** Esta plantilla contradice `cronograma-y-flujo.md` §4.3, que dice que con el pago rechazado «no se envía WhatsApp». Hay que decidir si se envía.
 > - **A favor:** el cliente sabe que no se le cobró y tiene a quién pedir ayuda.
 > - **En contra:** Meta puede clasificar un aviso de pago fallido como marketing si lo lee como recuperación de carrito, y así se cobra más caro. Además, es un formato muy usado en estafas («su pago falló, haga clic aquí»).
 > - Por eso el texto no lleva enlace de pago, no menciona el motivo del rechazo (`seguridad.md` S-36), dice que nunca pediremos datos de tarjeta y lleva a páginas propias.
@@ -183,7 +183,7 @@ Si quiere intentarlo de nuevo, vuelva a la tienda desde el mismo dispositivo: su
 
 ### 2.5 Respuesta automática del número de avisos (opción A)
 
-Con la opción A, si el cliente responde a un aviso, el mensaje llega al webhook y nadie lo lee (`operaciones.md` §3.4 y riesgo R13). `whatsapp-webhook` contesta con este mensaje.
+Con la opción A, si el cliente responde a un aviso, el mensaje llega al webhook y nadie lo lee (`cronograma-y-flujo.md` §3.4 y riesgo R13). `whatsapp-webhook` contesta con este mensaje.
 
 | Campo | Valor |
 |---|---|
@@ -207,7 +207,7 @@ Si no quiere recibir más avisos, responda BAJA.
 
 (Mensaje prellenado: «Hola, respondí a un aviso de pedido de la Tienda StideGym. Tengo una consulta:»)
 
-Además, el webhook avisa al gimnasio de que un cliente escribió al número de avisos (`operaciones.md` §3.6 punto 5), sin copiar el texto del cliente en el aviso.
+Además, el webhook avisa al gimnasio de que un cliente escribió al número de avisos (`cronograma-y-flujo.md` §3.6 punto 5), sin copiar el texto del cliente en el aviso.
 
 ---
 
@@ -223,13 +223,13 @@ Coincide con `aviso-de-privacidad.md` §6.5 («La baja no afecta a tu pedido. Se
 
 ### 2.7 `nuevo_pedido_interno` (al gimnasio)
 
-Tampoco estaba en la lista, pero figura en `operaciones.md` §3.5 y en T13 (`plan.md`). Se propone para enviarla junto con las demás.
+Tampoco estaba en la lista, pero figura en `cronograma-y-flujo.md` §3.5 y en T13 (`plan.md`). Se propone para enviarla junto con las demás.
 
 | Campo | Valor |
 |---|---|
 | Categoría | Utility |
 | Idioma | `es` |
-| Destinatario | Número de avisos del gimnasio (`operaciones.md` §2, punto 18) |
+| Destinatario | Número de avisos del gimnasio (`cronograma-y-flujo.md` §2, punto 18) |
 
 ```
 Nuevo pedido pagado en la tienda en línea: n.º {{1}}.

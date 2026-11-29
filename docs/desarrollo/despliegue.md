@@ -2,7 +2,7 @@
 
 DevOps de Koda Studio · 2026-11-29 · Estado: borrador. Nada de esto se ha ejecutado todavía: no hay proyectos creados ni dominios conectados.
 
-Principio (de `docs/operaciones.md`): **todas las cuentas se abren a nombre del gimnasio.** Koda entra como colaborador con acceso delegado, nunca con las contraseñas del titular. Así el gimnasio puede cambiar de proveedor sin depender de Koda.
+Principio (de `docs/operaciones/cronograma-y-flujo.md`): **todas las cuentas se abren a nombre del gimnasio.** Koda entra como colaborador con acceso delegado, nunca con las contraseñas del titular. Así el gimnasio puede cambiar de proveedor sin depender de Koda.
 
 ---
 
@@ -16,7 +16,7 @@ Principio (de `docs/operaciones.md`): **todas las cuentas se abren a nombre del 
 
 - `develop` es la rama de integración; `main` solo recibe merges revisados desde `develop` y **cada push a `main` publica en producción**.
 - Regla: un preview nunca habla con la base de producción ni usa credenciales reales.
-- Pendiente: `docs/plan.md` (T07) dice que `main` despliega a *staging*. Esta guía propone `main` = producción y previews = pruebas; hay que cerrarlo con Dirección de proyectos.
+- Pendiente: `docs/direccion/plan.md` (T07) dice que `main` despliega a *staging*. Esta guía propone `main` = producción y previews = pruebas; hay que cerrarlo con Dirección de proyectos.
 
 ## 2. Crear el proyecto de Supabase (dos veces: pruebas y producción)
 
@@ -25,7 +25,7 @@ Lo hace el titular del gimnasio con DEV acompañando.
 1. El gimnasio crea una cuenta en supabase.com con un correo del negocio (no personal) y una **organización a su nombre** (`StideGym`). Activa la verificación en dos pasos.
 2. Invita a Koda a la organización con rol **Developer** (o Administrator solo durante el alta). Se añade un segundo administrador del gimnasio (riesgo R5 de operaciones).
 3. Crea los proyectos `stidegym-pruebas` y `stidegym-produccion`. Región: la más cercana a Guatemala disponible (por decidir; probablemente una región de EE. UU. este). La contraseña de la base la genera Supabase y la guarda el gimnasio en su gestor de contraseñas; no se comparte por chat.
-4. Plan: pruebas en Free; producción en Pro si se quieren copias de seguridad diarias y que el proyecto no se pause por inactividad (ver `docs/finanzas.md`).
+4. Plan: pruebas en Free; producción en Pro si se quieren copias de seguridad diarias y que el proyecto no se pause por inactividad (ver `docs/finanzas/pasarela-y-cotizacion.md`).
 5. Anotar de cada proyecto el **Project Ref** (aparece en la URL `https://<PROJECT_REF>.supabase.co`) y la **clave publicable** (anon). Ambos son públicos.
 6. Backend enlaza y aplica: `supabase link --project-ref <PROJECT_REF>`, `supabase db push`, `supabase functions deploy crear-pago webhook-pago whatsapp-notificar`.
 7. Auth → URL Configuration: *Site URL* = dominio de producción (o la URL de preview en pruebas) y *Redirect URLs* = `https://<dominio>/admin/` (en pruebas, el patrón de previews de Vercel del proyecto). Desactivar el registro abierto: solo los administradores invitados entran.
@@ -53,7 +53,7 @@ Webhooks que hay que registrar en los proveedores:
 
 ## 3. Crear el proyecto de Vercel
 
-1. El gimnasio crea una cuenta y un **equipo a su nombre** en vercel.com (plan Hobby no permite uso comercial: para una tienda hace falta **Pro**; confirmar en `docs/finanzas.md`). Invita a Koda como miembro.
+1. El gimnasio crea una cuenta y un **equipo a su nombre** en vercel.com (plan Hobby no permite uso comercial: para una tienda hace falta **Pro**; confirmar en `docs/finanzas/pasarela-y-cotizacion.md`). Invita a Koda como miembro.
 2. Conectar el repositorio de GitHub (pendiente: en qué organización vive el repo y si el gimnasio tiene acceso; ver §7).
 3. Ajustes del proyecto:
    - Framework Preset: **Other**. Build Command: vacío (sin build). Output Directory: la raíz (`.`). Install Command: vacío.
@@ -74,7 +74,7 @@ Cómo probar la CSP en un preview: abrir cada ruta con la consola del navegador 
 
 ## 4. Dominio
 
-1. Averiguar quién tiene el dominio actual (bloqueo 8 de `docs/plan.md`). Si está registrado en Wix: desbloquearlo, pedir el código de autorización y transferirlo a un registrador a nombre del gimnasio (5 a 7 días). Si solo se apunta el DNS, no hace falta transferir.
+1. Averiguar quién tiene el dominio actual (bloqueo 8 de `docs/direccion/plan.md`). Si está registrado en Wix: desbloquearlo, pedir el código de autorización y transferirlo a un registrador a nombre del gimnasio (5 a 7 días). Si solo se apunta el DNS, no hace falta transferir.
 2. Mientras la tienda Wix siga viva, no se toca el DNS del dominio principal. Se prueba en la URL de Vercel o en un subdominio (por ejemplo `nueva.<dominio>`).
 3. En Vercel → Domains: añadir el apex y `www`, elegir cuál es el principal y redirigir el otro. Crear en el DNS los registros exactos que indique Vercel (A del apex y CNAME de `www`). Bajar el TTL a 300 s un día antes del cambio.
 4. Esperar el certificado HTTPS y verificar. HSTS va con `includeSubDomains; preload`: **antes de producción, confirmar que ningún subdominio del gimnasio sirve solo por HTTP** (o quitar `includeSubDomains`/`preload`). No enviar el dominio a la lista de preload hasta que todo esté estable: salir de ella tarda meses.

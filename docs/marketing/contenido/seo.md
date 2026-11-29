@@ -3,9 +3,9 @@
 Versión 0.1 · 29 de noviembre de 2026 · Contenido y SEO, Koda Studio.
 **Estado: BORRADOR.** Los textos de suplementos pasan por Legal antes de publicarse (`docs/legal/suplementos.md`: las reglas también valen para títulos, descripciones y textos alternativos).
 
-Base: rutas de `docs/ux.md` §1.1, fichas de `docs/contenido/fichas-producto.md`, `vercel.json` (`cleanUrls`, `trailingSlash`, rewrite de `/producto/:slug/`, `X-Robots-Tag` en `/admin/` y `/compra/`).
+Base: rutas de `docs/diseno/ux.md` §1.1, fichas de `docs/marketing/contenido/fichas-producto.md`, `vercel.json` (`cleanUrls`, `trailingSlash`, rewrite de `/producto/:slug/`, `X-Robots-Tag` en `/admin/` y `/compra/`).
 
-`[DOMINIO]` = dominio de producción, sin definir (`docs/despliegue.md` §4). El nombre «StideGym» está sin confirmar (`docs/marca.md`).
+`[DOMINIO]` = dominio de producción, sin definir (`docs/desarrollo/despliegue.md` §4). El nombre «StideGym» está sin confirmar (`docs/diseno/marca.md`).
 
 ---
 
@@ -18,7 +18,7 @@ Base: rutas de `docs/ux.md` §1.1, fichas de `docs/contenido/fichas-producto.md`
 - **`meta description`**: entre 110 y 155 caracteres en las páginas indexables, única por página, con «usted» y sin promesas de resultados ni afirmaciones de salud.
 - **Un solo `<h1>` por página**, sin saltos de nivel (`h1` → `h2` → `h3`). Los titulares de banda son `h2`; las tarjetas de objetivo y de producto, `h3`.
 - **`<link rel="canonical">`** absoluto, con barra final (`trailingSlash: true`), sin parámetros salvo los de §1.3.
-- **Afirmaciones pendientes de confirmar.** Ningún metadato dice «envío a toda Guatemala», «productos originales» ni plazos de entrega hasta que el gimnasio confirme la cobertura, los plazos y el distribuidor autorizado (`ux.md` §5.11, `operaciones.md` §2). El `index.html` actual sí dice «con envío a toda Guatemala» en su `meta description`: hay que cambiarlo por el de la tabla siguiente.
+- **Afirmaciones pendientes de confirmar.** Ningún metadato dice «envío a toda Guatemala», «productos originales» ni plazos de entrega hasta que el gimnasio confirme la cobertura, los plazos y el distribuidor autorizado (`ux.md` §5.11, `cronograma-y-flujo.md` §2). El `index.html` actual sí dice «con envío a toda Guatemala» en su `meta description`: hay que cambiarlo por el de la tabla siguiente.
 
 ### 1.2 Páginas fijas
 

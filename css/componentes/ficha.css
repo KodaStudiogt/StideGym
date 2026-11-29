@@ -1,4 +1,4 @@
-/* Ficha de producto (docs/ux.md §2.3). */
+/* Ficha de producto (docs/diseno/ux.md §2.3). */
 .ficha { display: grid; gap: var(--space-24); }
 .galeria { display: grid; place-items: center; aspect-ratio: 1; background: var(--color-surface-alt); border-radius: var(--radius-lg); }
 .ficha__compra { display: grid; gap: var(--space-20); align-content: start; }

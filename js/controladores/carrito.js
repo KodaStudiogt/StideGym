@@ -1,4 +1,4 @@
-// Carrito (docs/ux.md §2.4). Precios y disponibilidad siempre del catálogo (resolverCarrito).
+// Carrito (docs/diseno/ux.md §2.4). Precios y disponibilidad siempre del catálogo (resolverCarrito).
 import { SELECTORES } from '../configuracion/selectores.js';
 import { OBJETIVOS, RUTAS } from '../configuracion/tienda.js';
 import { cambiarCantidad, quitar, resolverCarrito, restaurar } from '../modelos/carrito.js';

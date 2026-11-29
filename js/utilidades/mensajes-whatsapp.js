@@ -1,4 +1,4 @@
-// Mensajes prellenados de WhatsApp (docs/ux.md §1.3). Se codifican al construir el enlace.
+// Mensajes prellenados de WhatsApp (docs/diseno/ux.md §1.3). Se codifican al construir el enlace.
 import { formatearPrecio } from './formato.js';
 
 const LIMITE_CARRITO = 1500;

@@ -1,12 +1,12 @@
 /*
  * Tokens de diseño de StideGym. Es el ÚNICO archivo CSS donde se escriben colores.
- * Fuentes: docs/ux.md §4 (estructura, medidas) y docs/marca.md / marca/tokens.css (identidad aprobada:
+ * Fuentes: docs/diseno/ux.md §4 (estructura, medidas) y docs/diseno/marca.md / marca/tokens.css (identidad aprobada:
  * paleta Carbón / Brasa / Chispa, Archivo + Inter + JetBrains Mono, WhatsApp opción A).
  *
  * Dos capas:
  *   1. --palette-*  valores crudos de la marca. Solo se definen aquí; ningún componente los usa.
  *   2. --color-*, --font-*, --text-*, --space-*...  tokens semánticos. Son lo único que consumen los componentes.
- * Contrastes (WCAG 2.x) calculados en docs/marca.md §3.3.
+ * Contrastes (WCAG 2.x) calculados en docs/diseno/marca.md §3.3.
  */
 :root {
   /* ---------- Capa 1: paleta de marca ---------- */

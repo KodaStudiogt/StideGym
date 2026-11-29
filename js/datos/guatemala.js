@@ -1,4 +1,4 @@
-// Departamentos y municipios de Guatemala para el formulario de envío (docs/ux.md §2.5).
+// Departamentos y municipios de Guatemala para el formulario de envío (docs/diseno/ux.md §2.5).
 // 22 departamentos (escritos como el dominio public.departamento_gt de supabase/) y 340 municipios.
 // TODO: contrastar con el listado oficial del INE antes del lanzamiento.
 
@@ -27,7 +27,7 @@ export const DEPARTAMENTOS = Object.freeze({
   'Zacapa': ['Zacapa', 'Estanzuela', 'Río Hondo', 'Gualán', 'Teculután', 'Usumatlán', 'Cabañas', 'San Diego', 'La Unión', 'Huité', 'San Jorge'],
 });
 
-// Municipios que usan zonas (docs/ux.md §2.5: selector de «Zona 1» a «Zona 25»).
+// Municipios que usan zonas (docs/diseno/ux.md §2.5: selector de «Zona 1» a «Zona 25»).
 // TODO: confirmar con el gimnasio la lista de zonas reales de cada municipio y su cobertura de envío.
 export const MUNICIPIOS_CON_ZONAS = Object.freeze({
   'Guatemala': ['Guatemala', 'Mixco', 'Villa Nueva'],

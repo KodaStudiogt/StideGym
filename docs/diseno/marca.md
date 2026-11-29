@@ -13,14 +13,14 @@ Archivos:
 | `marca/logo-vertical.svg` | Isotipo arriba, nombre centrado debajo. Para piezas cuadradas o verticales |
 | `marca/isotipo.svg` | Placa con las dos barras. Favicon, icono de app y avatar de WhatsApp |
 | `marca/logo-negativo.svg` | Horizontal para fondos oscuros (isotipo sin placa, nombre en Tiza) |
-| `marca/tokens.css` | Capa `--palette-*` y mapeo a los tokens semánticos de `docs/ux.md` §4 |
+| `marca/tokens.css` | Capa `--palette-*` y mapeo a los tokens semánticos de `docs/diseno/ux.md` §4 |
 | `marca/muestra.html` | Página de muestra (logos, paleta, contraste, tipografía, tarjeta, botones) |
 
 ---
 
 ## 1. Concepto: «dos zancadas»
 
-*Stride* es la zancada: el paso largo de quien avanza con ritmo. La marca se construye sobre esa idea: **el progreso es un paso detrás de otro**, no un salto milagroso. Eso encaja con lo que vende la tienda: suplementos que acompañan un entrenamiento constante, sin promesas de resultados (lo exige además `docs/catalogo-propuesto.md` §7).
+*Stride* es la zancada: el paso largo de quien avanza con ritmo. La marca se construye sobre esa idea: **el progreso es un paso detrás de otro**, no un salto milagroso. Eso encaja con lo que vende la tienda: suplementos que acompañan un entrenamiento constante, sin promesas de resultados (lo exige además `docs/marketing/catalogo-propuesto.md` §7).
 
 **El isotipo** son dos barras paralelas inclinadas hacia delante sobre una misma línea de suelo. La segunda es casi el doble de alta que la primera: el segundo paso llega más lejos. Se lee a la vez como:
 
@@ -39,11 +39,11 @@ Es geométrico (dos paralelogramos y un rectángulo de esquinas redondeadas), fu
 | Somos | No somos |
 |---|---|
 | Directos: frases cortas, verbo al principio | Gritones: mayúsculas en frases enteras, signos de exclamación en cadena |
-| Cercanos con respeto: «usted», como define `docs/ux.md` | Coloquiales de más: «bro», «crack» |
+| Cercanos con respeto: «usted», como define `docs/diseno/ux.md` | Coloquiales de más: «bro», «crack» |
 | Honestos: datos de la etiqueta | Exagerados: «resultados garantizados», «quema grasa» |
 | Constantes: hablamos de rutina y avance | Milagrosos: «transforme su cuerpo en 30 días» |
 
-Ejemplos de microcopy (respetan los textos de `docs/ux.md` §2.10):
+Ejemplos de microcopy (respetan los textos de `docs/diseno/ux.md` §2.10):
 
 | Lugar | Sí | No |
 |---|---|---|
@@ -59,7 +59,7 @@ Ejemplos de microcopy (respetan los textos de `docs/ux.md` §2.10):
 
 Lema propuesto para piezas (no para la interfaz): **«Un paso más, todos los días.»** Es de constancia, no de resultado.
 
-> Nota de consistencia: el mensaje de bienvenida de WhatsApp propuesto en `docs/catalogo-propuesto.md` §6.4 usa «tú» («cuéntanos tu objetivo»). La tienda usa «usted». Hay que unificarlo (recomendamos «usted» en todos los canales).
+> Nota de consistencia: el mensaje de bienvenida de WhatsApp propuesto en `docs/marketing/catalogo-propuesto.md` §6.4 usa «tú» («cuéntanos tu objetivo»). La tienda usa «usted». Hay que unificarlo (recomendamos «usted» en todos los canales).
 
 ## 3. Paleta
 
@@ -82,7 +82,7 @@ Lema propuesto para piezas (no para la interfaz): **«Un paso más, todos los d�
 
 Secundario: no hay un segundo color cromático a propósito. El secundario de la marca es **Carbón + Tiza** (la pareja oscuro/claro de las bandas). Un segundo color competiría con las etiquetas azules y verdes de los productos.
 
-### 3.2 Mapeo a los tokens semánticos de `docs/ux.md` §4.1
+### 3.2 Mapeo a los tokens semánticos de `docs/diseno/ux.md` §4.1
 
 | Token semántico | Valor |
 |---|---|
@@ -108,7 +108,7 @@ Secundario: no hay un segundo color cromático a propósito. El secundario de la
 
 ### 3.3 Contraste (WCAG 2.x, luminancia relativa)
 
-Calculado con la fórmula de WCAG sobre los hex de arriba. Los ratios se redondean a dos decimales; ningún valor que aprueba está a menos de 0.1 del umbral, así que el redondeo no cambia ningún resultado. Cubre la matriz de `docs/ux.md` §3.1.
+Calculado con la fórmula de WCAG sobre los hex de arriba. Los ratios se redondean a dos decimales; ningún valor que aprueba está a menos de 0.1 del umbral, así que el redondeo no cambia ningún resultado. Cubre la matriz de `docs/diseno/ux.md` §3.1.
 
 | Combinación (primer plano / fondo) | Dónde | Ratio | Mínimo | Resultado |
 |---|---|---|---|---|
@@ -140,7 +140,7 @@ Calculado con la fórmula de WCAG sobre los hex de arriba. Los ratios se redonde
 | Verde WhatsApp `#25D366` / Blanco | glifo oficial | 1.98:1 | 3 | **No cumple** (ver §8) |
 | Carbón / Verde WhatsApp `#25D366` | opción B de §8 | 9.04:1 | 3 | Cumple |
 
-> Corrección para `docs/ux.md` §3.1: allí se dice que el glifo en `#1A1A1A` sobre el verde de WhatsApp da «más de 10:1». El cálculo da **8.77:1** (con Carbón `#15171C`, 9.04:1). Sigue cumpliendo de sobra, pero conviene corregir la cifra.
+> Corrección para `docs/diseno/ux.md` §3.1: allí se dice que el glifo en `#1A1A1A` sobre el verde de WhatsApp da «más de 10:1». El cálculo da **8.77:1** (con Carbón `#15171C`, 9.04:1). Sigue cumpliendo de sobra, pero conviene corregir la cifra.
 
 Disponibilidad y estados nunca dependen solo del color (`ux.md` §3.1): OFERTA y AGOTADO llevan texto; el error, icono y texto.
 
@@ -158,7 +158,7 @@ Carga recomendada (un solo pedido, `display=swap`):
 https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap
 ```
 
-Para producción conviene alojar las fuentes en el propio sitio (sitio estático y CSP estricta): descargar los `woff2` con subconjunto latino y declararlos con `@font-face` en `css/base/`. Escala, interlineados y tracking: los de `docs/ux.md` §4.2, sin cambios.
+Para producción conviene alojar las fuentes en el propio sitio (sitio estático y CSP estricta): descargar los `woff2` con subconjunto latino y declararlos con `@font-face` en `css/base/`. Escala, interlineados y tracking: los de `docs/diseno/ux.md` §4.2, sin cambios.
 
 ## 5. Logotipo
 

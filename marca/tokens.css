@@ -1,8 +1,8 @@
 /*
  * StideGym: tokens de marca (propuesta v0.1, Diseño de marca, Koda Studio, 2026-11-29)
- * Pendiente de aprobación del cliente. Detalle y justificación en docs/marca.md.
+ * Pendiente de aprobación del cliente. Detalle y justificación en docs/diseno/marca.md.
  *
- * Dos capas, como define docs/ux.md §4:
+ * Dos capas, como define docs/diseno/ux.md §4:
  *   1. --palette-*  valores crudos de la marca. Solo se definen aquí; ningún componente los usa.
  *   2. --color-* / --font-*  tokens semánticos. Son lo único que consumen los componentes.
  * Este bloque se copia tal cual en css/base/variables.css cuando se apruebe.
@@ -35,7 +35,7 @@
   --palette-rojo:  #B42318;   /* error */
   --palette-verde: #1E6B34;   /* éxito */
 
-  /* ---------- Capa 2: tokens semánticos (docs/ux.md §4.1) ---------- */
+  /* ---------- Capa 2: tokens semánticos (docs/diseno/ux.md §4.1) ---------- */
 
   --color-bg:                 var(--palette-tiza);     /* carbon sobre bg 16.04:1 */
   --color-surface:            var(--palette-blanco);   /* carbon sobre surface 17.93:1 */
@@ -63,7 +63,7 @@
   --color-skeleton:           var(--palette-arena);
   --color-scrim:              rgb(21 23 28 / 0.6);     /* Carbón al 60 %, plano, sin desenfoque */
 
-  /* Insignias (docs/ux.md §4.10) */
+  /* Insignias (docs/diseno/ux.md §4.10) */
   --color-badge-sale-bg:      var(--palette-brasa);    /* OFERTA: blanco sobre Brasa 5.18:1 */
   --color-badge-sale-text:    var(--palette-blanco);
   --color-badge-out-bg:       var(--palette-carbon);   /* AGOTADO: blanco sobre Carbón 17.93:1 */

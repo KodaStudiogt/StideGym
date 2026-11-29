@@ -14,7 +14,7 @@ Este documento fija lo que Desarrollo debe cumplir y lo que Seguridad comprobar�
 
 Lo marcado **[VERIFICAR]** depende de la documentación vigente de un tercero (Recurrente, Meta, Supabase, Vercel) y hay que confirmarlo antes de implementar.
 
-**Nombres que usa este documento.** `plan.md` y `operaciones.md` usan nombres distintos para las mismas funciones. Aquí se usan los de `plan.md`, más las dos que faltan en él:
+**Nombres que usa este documento.** `plan.md` y `cronograma-y-flujo.md` usan nombres distintos para las mismas funciones. Aquí se usan los de `plan.md`, más las dos que faltan en él:
 
 | Edge Function | Quién la llama | `verify_jwt` |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ Lo marcado **[VERIFICAR]** depende de la documentación vigente de un tercero (R
 
 ## 0. Estado actual y hallazgos en los documentos
 
-Revisión del repositorio `/home/user/stidegym` (rama `desarrollo/v1`, un solo commit `bcec400`) y de `plan.md`, `operaciones.md`, `ux.md`, `finanzas.md` y `legal/aviso-de-privacidad.md`.
+Revisión del repositorio `/home/user/stidegym` (rama `desarrollo/v1`, un solo commit `bcec400`) y de `plan.md`, `cronograma-y-flujo.md`, `ux.md`, `pasarela-y-cotizacion.md` y `legal/aviso-de-privacidad.md`.
 
 - **Secretos en el repositorio y en el historial:** no se encontró ninguno (búsqueda de claves de Stripe/Recurrente, JWT, claves `sb_secret_`/`sb_publishable_`, tokens de Meta `EAA…`, claves privadas, `whsec_`, tokens de GitHub y de AWS en todos los commits). Hoy el repo solo tiene documentos y el esqueleto que crean otros agentes.
 - **No existe `.gitignore` ni `vercel.json` todavía.** Se cubren con S-50 y S-30.
@@ -39,9 +39,9 @@ Revisión del repositorio `/home/user/stidegym` (rama `desarrollo/v1`, un solo c
 | H1 | `plan.md` dice que la página de éxito «consulta el estado del pedido», pero la RLS prohíbe al público leer `pedidos`. No está definido cómo se consulta | Crítico si se resuelve mal | Para que la página funcione, alguien añade una política `select` para `anon` en `pedidos`. La RLS no puede limitarla «al pedido de este cliente» sin un secreto, así que cualquiera con la clave publicable descarga todos los nombres, teléfonos y direcciones | S-07, S-42 |
 | H2 | El panel entra con enlace mágico, pero ningún documento dice que haya que desactivar el registro abierto ni cómo se define «administrador» | Crítico | Con el registro abierto, un atacante pide un enlace mágico con su correo, obtiene una sesión `authenticated` y, si la RLS solo comprueba `auth.role() = 'authenticated'`, edita precios a Q0.01 o lee todos los pedidos | S-44, S-45 |
 | H3 | `plan.md` define `whatsapp-notificar` como «interna», sin decir cómo se impide llamarla desde fuera | Crítico | La función se despliega con `verify_jwt` y nada más. Cualquiera con la clave publicable la llama con un teléfono y un texto, y envía plantillas pagadas por el gimnasio a miles de números: costo, bloqueos y suspensión de la WABA | S-21, S-22 |
-| H4 | `operaciones.md` 3.7 crea el usuario del sistema con «control total», ambos permisos (`messaging` y `management`) y caducidad «Nunca», sin rotación periódica | Importante | Si el token se filtra (log, captura de pantalla, laptop), quien lo tenga puede enviar mensajes y además modificar plantillas y la configuración de la WABA, indefinidamente | S-24 |
-| H5 | El pedido pendiente expira a los 60 min (`operaciones.md` 4.3), pero el webhook puede llegar después | Importante | El cliente paga en el minuto 59, el webhook llega en el 62, el pedido ya está CANCELADO y el pago se descarta o, al revés, se reactiva sin control de existencias | S-06 |
-| H6 | No está decidido si las existencias se reservan al crear el pedido o se descuentan al pagar (`operaciones.md` dice «si se reservaron», `plan.md` descuenta en el webhook) | Importante | Si se reservan: un bot crea pedidos pendientes y deja todo el catálogo «agotado» durante horas. Si se descuentan sin atomicidad: dos pagos simultáneos venden la última unidad dos veces | S-05, S-62 |
+| H4 | `cronograma-y-flujo.md` 3.7 crea el usuario del sistema con «control total», ambos permisos (`messaging` y `management`) y caducidad «Nunca», sin rotación periódica | Importante | Si el token se filtra (log, captura de pantalla, laptop), quien lo tenga puede enviar mensajes y además modificar plantillas y la configuración de la WABA, indefinidamente | S-24 |
+| H5 | El pedido pendiente expira a los 60 min (`cronograma-y-flujo.md` 4.3), pero el webhook puede llegar después | Importante | El cliente paga en el minuto 59, el webhook llega en el 62, el pedido ya está CANCELADO y el pago se descarta o, al revés, se reactiva sin control de existencias | S-06 |
+| H6 | No está decidido si las existencias se reservan al crear el pedido o se descuentan al pagar (`cronograma-y-flujo.md` dice «si se reservaron», `plan.md` descuenta en el webhook) | Importante | Si se reservan: un bot crea pedidos pendientes y deja todo el catálogo «agotado» durante horas. Si se descuentan sin atomicidad: dos pagos simultáneos venden la última unidad dos veces | S-05, S-62 |
 | H7 | La bitácora `eventos` es «sin cambios posteriores», pero el aviso de privacidad promete borrado y plazos | Importante | Si `eventos` guarda las respuestas completas de Meta y de Recurrente, contiene teléfonos y correos que nunca se pueden borrar, y la promesa del aviso es falsa | S-51, S-52 |
 | H8 | `ux.md` 2.8 muestra «el motivo que devuelve la pasarela» en la página de pago no completado | Menor | Un atacante envía por WhatsApp un enlace real de la tienda con `?motivo=Llame al 5xxx-xxxx para su reembolso`. Si el texto sale de la URL, la tienda muestra el mensaje del estafador | S-36 |
 | H9 | `ux.md` 2.7 muestra «Le enviamos la confirmación a [correo]» en la página de confirmación | Menor | Quien tenga el enlace de confirmación (reenviado, en el historial de un equipo compartido) ve el correo completo del cliente | S-07 |
@@ -80,12 +80,12 @@ Solo dos caminos cambian el estado a PAGADO, y los dos llaman a la misma funció
 - *Verificación:* pruebas con firma alterada (401), sin cabeceras (401), cuerpo modificado tras firmar (401), marca de tiempo de hace 10 min (400), el mismo evento enviado 3 veces en paralelo (un solo cambio, existencias bajan una vez, un solo WhatsApp), evento válido de otro tipo (200 sin efecto).
 
 **S-05 · Crítico · Descuento de existencias atómico.**
-El descuento se hace dentro de `marcar_pedido_pagado` con `update variantes set existencias = existencias - n where id = $1 and existencias >= n` por línea, en la misma transacción. Si alguna línea no alcanza, el pedido queda PAGADO con la marca `sin_existencias` y alerta al gimnasio (excepción «Pagado pero sin existencias» de `operaciones.md` 4.3); nunca quedan existencias negativas (`check (existencias >= 0)`). En la v1 **no se reservan existencias** al crear el pedido pendiente (ver S-62).
+El descuento se hace dentro de `marcar_pedido_pagado` con `update variantes set existencias = existencias - n where id = $1 and existencias >= n` por línea, en la misma transacción. Si alguna línea no alcanza, el pedido queda PAGADO con la marca `sin_existencias` y alerta al gimnasio (excepción «Pagado pero sin existencias» de `cronograma-y-flujo.md` 4.3); nunca quedan existencias negativas (`check (existencias >= 0)`). En la v1 **no se reservan existencias** al crear el pedido pendiente (ver S-62).
 - *Motivo:* dos clientes que pagan a la vez la última unidad la venderían dos veces; una reserva al crear el pendiente permite bloquear el inventario con pedidos falsos.
 - *Verificación:* prueba de concurrencia con dos webhooks simultáneos por la última unidad; restricción `check` presente en la migración.
 
 **S-06 · Importante · Reconciliación y expiración.**
-`conciliar-pagos` se ejecuta cada 15 minutos (`pg_cron`): para cada pedido PENDIENTE_PAGO de más de 10 minutos consulta el checkout en la API de Recurrente **[VERIFICAR que exista la consulta]** y, si está pagado, llama a `marcar_pedido_pagado` con el mismo control de monto (S-03). Un pedido solo pasa a CANCELADO por expiración (60 min) **después** de que la conciliación confirme que no hay pago; si llega un pago verificado para un pedido CANCELADO, pasa a PAGADO con existencias revalidadas (S-05) y alerta. Si Recurrente permite expirar el checkout, se expira al cancelar **[VERIFICAR]**. Si no hay API de consulta, el encargado revisa a diario el panel de Recurrente (proceso de `operaciones.md` 4.2, paso 10).
+`conciliar-pagos` se ejecuta cada 15 minutos (`pg_cron`): para cada pedido PENDIENTE_PAGO de más de 10 minutos consulta el checkout en la API de Recurrente **[VERIFICAR que exista la consulta]** y, si está pagado, llama a `marcar_pedido_pagado` con el mismo control de monto (S-03). Un pedido solo pasa a CANCELADO por expiración (60 min) **después** de que la conciliación confirme que no hay pago; si llega un pago verificado para un pedido CANCELADO, pasa a PAGADO con existencias revalidadas (S-05) y alerta. Si Recurrente permite expirar el checkout, se expira al cancelar **[VERIFICAR]**. Si no hay API de consulta, el encargado revisa a diario el panel de Recurrente (proceso de `cronograma-y-flujo.md` 4.2, paso 10).
 - *Motivo:* webhooks perdidos o tardíos dejan pedidos cobrados sin atender, o cancelados con el dinero ya cobrado (contracargos).
 - *Verificación:* en sandbox, pagar con el webhook desactivado → el pedido pasa a PAGADO en ≤ 15 min; pagar en el minuto 59 y entregar el webhook en el 62 → PAGADO, sin perder el pago.
 
@@ -125,7 +125,7 @@ Preferible: el envío es un módulo compartido (`supabase/functions/_compartido/
 - Teléfono del cliente: el servidor lo normaliza a E.164 y solo acepta `+502` seguido de 8 dígitos **[VERIFICAR prefijos móviles válidos en Guatemala]**; rechaza otros países en la v1. Se valida en `crear-pago`, no solo en el formulario.
 - El cliente solo recibe mensajes de **su** pedido pagado, al número guardado en ese pedido.
 - El número del gimnasio (`nuevo_pedido_interno`) es un secreto o una fila de configuración que solo cambia el administrador; nunca viene de una petición.
-- La respuesta automática a mensajes entrantes (opción A de `operaciones.md` 3.4) solo va al remitente, como máximo **una vez cada 24 horas por número**, y no lleva datos de pedidos.
+- La respuesta automática a mensajes entrantes (opción A de `cronograma-y-flujo.md` 3.4) solo va al remitente, como máximo **una vez cada 24 horas por número**, y no lleva datos de pedidos.
 - *Motivo:* evita enviar mensajes a terceros arbitrarios y los bucles de respuesta automática (dos bots respondiéndose cuestan dinero por cada mensaje y bajan la calificación de calidad del número).
 - *Verificación:* pruebas con `+1…`, `+502` con 7 y 9 dígitos, letras y espacios; dos mensajes entrantes seguidos → una sola respuesta automática.
 
@@ -137,7 +137,7 @@ Preferible: el envío es un módulo compartido (`supabase/functions/_compartido/
 - *Verificación:* pedido pagado sin opt-in → solo aviso interno; responder «baja » desde el número de prueba → registro en `whatsapp_bajas`, una confirmación, y el siguiente pedido pagado de ese número no recibe plantilla.
 
 **S-24 · Importante · Token permanente con permisos mínimos y rotación.**
-- El token del usuario del sistema existe **solo** como secreto de Supabase (`WHATSAPP_TOKEN`), lo genera y lo pega el administrador del portafolio del gimnasio en sesión acompañada (`operaciones.md` 3.7). No va a Vercel, al repositorio, a chats ni a correos.
+- El token del usuario del sistema existe **solo** como secreto de Supabase (`WHATSAPP_TOKEN`), lo genera y lo pega el administrador del portafolio del gimnasio en sesión acompañada (`cronograma-y-flujo.md` 3.7). No va a Vercel, al repositorio, a chats ni a correos.
 - El usuario del sistema tiene rol **Empleado** (no Administrador), asignado solo a la WABA del gimnasio y a la app, con el permiso `whatsapp_business_messaging`. `whatsapp_business_management` solo si una función lo necesita de verdad (la v1 no gestiona plantillas por API: se crean en el WhatsApp Manager) **[VERIFICAR qué activos y permisos exige Meta hoy]**. Esto corrige H4.
 - Si se elige caducidad «Nunca», la rotación es obligatoria: cada 6 meses, en el traspaso del proyecto, cuando sale una persona con acceso y ante cualquier sospecha. El App Secret se rota en los mismos casos. Cada rotación se anota (sin el valor) en el registro de decisiones.
 - *Motivo:* un token filtrado con control total y sin caducidad permite operar la WABA del gimnasio indefinidamente.
@@ -145,7 +145,7 @@ Preferible: el envío es un módulo compartido (`supabase/functions/_compartido/
 
 **S-25 · Importante · Límite de envíos y reintentos.**
 - Restricción única `(pedido_id, plantilla)` en la tabla de mensajes: cada plantilla se envía como máximo una vez por pedido.
-- Reintentos: hasta 3, con espera creciente (por ejemplo 1, 5 y 25 min), **solo** ante errores transitorios (5xx, 429, red). Los errores definitivos (número sin WhatsApp, plantilla inválida, 401) no se reintentan: se registra el código y se pasa al respaldo por correo y a la alerta al gimnasio (`operaciones.md` 4.3).
+- Reintentos: hasta 3, con espera creciente (por ejemplo 1, 5 y 25 min), **solo** ante errores transitorios (5xx, 429, red). Los errores definitivos (número sin WhatsApp, plantilla inválida, 401) no se reintentan: se registra el código y se pasa al respaldo por correo y a la alerta al gimnasio (`cronograma-y-flujo.md` 4.3).
 - Cortacircuitos global: si se superan **100 envíos por hora** o **500 por día** (ajustable por Finanzas según el volumen), se detienen los envíos al cliente, se avisa a Desarrollo y al gimnasio, y los pedidos siguen su curso.
 - *Motivo:* un error de lógica o un ataque que genere pedidos pagados en bucle no debe convertirse en una factura de Meta ni en la suspensión del número.
 - *Verificación:* forzar tres fallos 500 (tres reintentos y error registrado), un fallo 131026 o equivalente (sin reintento), y superar el límite en staging (envíos detenidos y alerta).
@@ -363,11 +363,11 @@ No se activa en el lanzamiento. Se activa (Cloudflare Turnstile o hCaptcha, veri
 ## 8. Cuentas y accesos
 
 **S-70 · Importante · Cuentas a nombre del gimnasio, con segundo administrador.**
-Meta Business (portafolio, WABA, app, número), Recurrente, dominio y DNS, Supabase (organización) y Vercel (equipo) se abren a nombre del gimnasio o se transfieren a él antes del traspaso (`operaciones.md` 6.1). Cada una tiene **dos administradores del gimnasio** (titular y una segunda persona de confianza) y **2FA obligatorio** para todos sus miembros. El correo de recuperación es uno del dominio del gimnasio, no el personal de un empleado ni uno de Koda.
+Meta Business (portafolio, WABA, app, número), Recurrente, dominio y DNS, Supabase (organización) y Vercel (equipo) se abren a nombre del gimnasio o se transfieren a él antes del traspaso (`cronograma-y-flujo.md` 6.1). Cada una tiene **dos administradores del gimnasio** (titular y una segunda persona de confianza) y **2FA obligatorio** para todos sus miembros. El correo de recuperación es uno del dominio del gimnasio, no el personal de un empleado ni uno de Koda.
 - *Escenario:* la única persona con acceso a Meta o a Recurrente se va, pierde su teléfono o es víctima de phishing, y la tienda queda sin cobrar o sin mensajes durante semanas.
 
 **S-71 · Importante · Koda como colaborador, con el mínimo de permisos.**
-Koda entra como socio en Meta (con acceso a la app y a la WABA, no al portafolio entero), como desarrollador en Recurrente para el sandbox, como miembro (no propietario) en Supabase y Vercel **[VERIFICAR qué rol puede ver o cambiar secretos en cada plataforma]**, y como administrador del repositorio solo mientras el contrato lo diga. En el traspaso se hace el inventario de accesos y Koda baja al nivel del contrato de mantenimiento (`operaciones.md` 6.3). Ningún acceso se comparte entre personas: cada uno tiene su usuario.
+Koda entra como socio en Meta (con acceso a la app y a la WABA, no al portafolio entero), como desarrollador en Recurrente para el sandbox, como miembro (no propietario) en Supabase y Vercel **[VERIFICAR qué rol puede ver o cambiar secretos en cada plataforma]**, y como administrador del repositorio solo mientras el contrato lo diga. En el traspaso se hace el inventario de accesos y Koda baja al nivel del contrato de mantenimiento (`cronograma-y-flujo.md` 6.3). Ningún acceso se comparte entre personas: cada uno tiene su usuario.
 
 **S-72 · Crítico · Entrega de secretos: nunca por chat ni por correo.**
 - Los secretos de producción (claves de Recurrente, secreto del webhook, token de WhatsApp, App Secret, verify token, `LIMITE_SAL`, `WHATSAPP_INTERNO_SECRET`) los **genera o copia una persona autorizada del gimnasio y los pega directamente** en Supabase → Edge Functions → Secrets, en una sesión acompañada por Desarrollo. Koda no los recibe ni los guarda.

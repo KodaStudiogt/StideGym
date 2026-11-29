@@ -1,4 +1,4 @@
-// Ficha de producto: variante, cantidad, agregar al carrito y WhatsApp (docs/ux.md §2.3).
+// Ficha de producto: variante, cantidad, agregar al carrito y WhatsApp (docs/diseno/ux.md §2.3).
 import { SELECTORES } from '../configuracion/selectores.js';
 import { MAXIMO_POR_LINEA, RUTAS } from '../configuracion/tienda.js';
 import { agregar, contarUnidades, resolverCarrito } from '../modelos/carrito.js';

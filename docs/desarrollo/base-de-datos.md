@@ -13,7 +13,7 @@ Migraciones en `supabase/migrations/`:
 | `20261129000500_storage_productos.sql` | Bucket `productos` (fotos) con escritura solo de administradores |
 | `20261129000600_semilla_catalogo.sql` | Los 8 productos disponibles, **sin publicar** |
 
-Requisitos de `docs/seguridad.md` que cubren: S-01, S-02, S-03, S-05, S-06 (parte de base de datos), S-07, S-08 (no se guarda la tarjeta), S-21/S-22/S-23 (parte de base de datos), S-40, S-41, S-45, S-46, S-47, S-48, S-51, S-52, S-60 (tabla y función) y S-62.
+Requisitos de `docs/desarrollo/seguridad.md` que cubren: S-01, S-02, S-03, S-05, S-06 (parte de base de datos), S-07, S-08 (no se guarda la tarjeta), S-21/S-22/S-23 (parte de base de datos), S-40, S-41, S-45, S-46, S-47, S-48, S-51, S-52, S-60 (tabla y función) y S-62.
 
 ---
 
@@ -111,7 +111,7 @@ pendiente_pago ──(marcar_pedido_pagado)──► pagado ──► en_prepara
 
 - Nadie, ni el administrador ni `service_role` con un UPDATE directo, pasa un pedido a `pagado` o a `revision`. Solo puede hacerlo `marcar_pedido_pagado` (S-03, S-47).
 - Las líneas, los importes, la moneda y las constancias (términos, consentimiento, clave de idempotencia) son **inmutables para todos**.
-- `operaciones.md` menciona un estado `LISTO_RETIRO`, que no está en la lista acordada. Por ahora, una recogida va `en_preparacion → entregado`. Si se quiere el estado, se añade en una migración (afecta a la plantilla `pedido_listo_retiro`).
+- `cronograma-y-flujo.md` menciona un estado `LISTO_RETIRO`, que no está en la lista acordada. Por ahora, una recogida va `en_preparacion → entregado`. Si se quiere el estado, se añade en una migración (afecta a la plantilla `pedido_listo_retiro`).
 
 ### Bitácora y apoyo
 

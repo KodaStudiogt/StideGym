@@ -1,4 +1,4 @@
-/* Avisos en línea y resumen de errores (docs/ux.md §4.10 y §3.4). */
+/* Avisos en línea y resumen de errores (docs/diseno/ux.md §4.10 y §3.4). */
 .aviso {
   display: flex;
   align-items: flex-start;

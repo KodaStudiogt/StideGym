@@ -1,4 +1,4 @@
-/* Carrito, resumen del pedido y paso de envío (docs/ux.md §2.4, §2.5 y §4.9). */
+/* Carrito, resumen del pedido y paso de envío (docs/diseno/ux.md §2.4, §2.5 y §4.9). */
 .titulo-pagina { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-8) var(--space-12); margin-bottom: var(--space-24); }
 .titulo-pagina__conteo { color: var(--color-text-muted); font-size: var(--text-body); font-family: var(--font-body); font-weight: var(--weight-regular); letter-spacing: 0; }
 

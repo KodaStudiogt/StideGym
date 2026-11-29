@@ -8,7 +8,7 @@
 --     usuario puede modificar): depende de estar en privado.administradores.
 --   * La tabla vive en el esquema `privado`, que la API no expone, y no tiene
 --     políticas: nadie se auto-asigna el rol. Se da de alta un administrador
---     con un INSERT desde el SQL editor (ver docs/base-de-datos.md).
+--     con un INSERT desde el SQL editor (ver docs/desarrollo/base-de-datos.md).
 --   * privado.es_admin() (security definer, search_path fijo) comprueba
 --     auth.uid() en la lista y, si la fila tiene exige_mfa, que la sesión sea
 --     aal2 (S-46). Revocar = borrar la fila: efecto inmediato, sin esperar a

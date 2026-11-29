@@ -1,4 +1,4 @@
-/* Tarjeta de producto, objetivo y categoría; insignias; esqueletos (docs/ux.md §4.5 y §4.10). */
+/* Tarjeta de producto, objetivo y categoría; insignias; esqueletos (docs/diseno/ux.md §4.5 y §4.10). */
 .tarjeta {
   position: relative;
   display: flex;

@@ -24,7 +24,7 @@ do $$ begin
   assert not exists (select 1 from public.productos where publicado), 'ninguno publicado';
   assert (select sum(precio_centavos) from public.variantes) = 24000+39000+32000+29000+30000+43000+25000+25000, 'precios';
 end $$;
-\i /home/user/stidegym/supabase/migrations/20261129000600_semilla_catalogo.sql
+\i supabase/migrations/20261129000600_semilla_catalogo.sql
 do $$ begin assert (select count(*) from public.variantes) = 8, 'semilla idempotente'; end $$;
 
 -- 2. Regla de publicación

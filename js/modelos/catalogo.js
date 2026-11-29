@@ -1,6 +1,6 @@
 // Capa de acceso al catálogo. Las vistas y los controladores SOLO hablan con este módulo.
 // Hoy lee el módulo de demostración; cuando exista Supabase, se implementa leerFilasSupabase()
-// (fetch a PostgREST con la clave publicable, ver docs/seguridad.md S-31) y nada más cambia.
+// (fetch a PostgREST con la clave publicable, ver docs/desarrollo/seguridad.md S-31) y nada más cambia.
 import { FUENTE_CATALOGO } from '../configuracion/entorno.js';
 import { MAXIMO_POR_LINEA } from '../configuracion/tienda.js';
 

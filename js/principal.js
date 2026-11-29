@@ -17,7 +17,7 @@ if (Object.hasOwn(CONTROLADORES, pagina)) {
   CONTROLADORES[pagina]()
     .then((modulo) => modulo.iniciar())
     .catch((error) => {
-      // Sin datos de usuario en el registro (docs/seguridad.md S-53 aplica también al front).
+      // Sin datos de usuario en el registro (docs/desarrollo/seguridad.md S-53 aplica también al front).
       console.error(`No se pudo iniciar la página «${pagina}».`, error?.message ?? '');
     });
 }

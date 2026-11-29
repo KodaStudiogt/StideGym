@@ -1,4 +1,4 @@
-// Ficha de producto (docs/ux.md §2.3 y §4.6). Solo construye DOM; la lógica vive en el controlador.
+// Ficha de producto (docs/diseno/ux.md §2.3 y §4.6). Solo construye DOM; la lógica vive en el controlador.
 import { RUTAS } from '../configuracion/tienda.js';
 import { crear, icono, textoOculto } from '../utilidades/dom.js';
 import { aSlug, formatearPrecio } from '../utilidades/formato.js';

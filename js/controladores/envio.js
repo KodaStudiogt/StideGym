@@ -1,4 +1,4 @@
-// Paso 1 de 2: datos de envío (docs/ux.md §2.5). El pago con Recurrente aún no está conectado:
+// Paso 1 de 2: datos de envío (docs/diseno/ux.md §2.5). El pago con Recurrente aún no está conectado:
 // el botón queda en «Pago en línea próximamente» (aria-disabled) y nunca se envían datos a ningún servidor.
 import { SELECTORES } from '../configuracion/selectores.js';
 import { RUTAS } from '../configuracion/tienda.js';
@@ -120,7 +120,7 @@ export async function iniciar() {
     mostrarError(nombre, visible ? validarCampo(nombre, datos) : null);
   }
 
-  // Validación al salir del campo y al enviar; no mientras se escribe (docs/ux.md §2.5).
+  // Validación al salir del campo y al enviar; no mientras se escribe (docs/diseno/ux.md §2.5).
   formulario.addEventListener('focusout', (evento) => {
     const nombre = evento.target.name;
     if (!nombre || !ORDEN_VALIDACION.includes(nombre)) return;

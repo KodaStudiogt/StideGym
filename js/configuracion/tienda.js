@@ -22,11 +22,11 @@ export const ORDENES = Object.freeze([
   Object.freeze({ slug: 'novedades', nombre: 'Novedades' }),
 ]);
 
-// Límites del carrito (docs/seguridad.md S-33 y docs/ux.md §4.7).
+// Límites del carrito (docs/desarrollo/seguridad.md S-33 y docs/diseno/ux.md §4.7).
 export const MAXIMO_POR_LINEA = 10;
 export const MAXIMO_LINEAS = 20;
 
-// Recoger en el gimnasio (TODO: dirección y horario reales; los entrega el gimnasio, docs/ux.md §5 punto 11).
+// Recoger en el gimnasio (TODO: dirección y horario reales; los entrega el gimnasio, docs/diseno/ux.md §5 punto 11).
 export const RECOGER_EN_GIMNASIO = Object.freeze({
   direccion: 'Dirección del gimnasio por confirmar',
   horario: 'Horario por confirmar',

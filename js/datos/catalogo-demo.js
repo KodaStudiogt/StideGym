@@ -5,16 +5,16 @@
 // para que al cambiar de fuente solo cambie js/modelos/catalogo.js.
 //
 // Origen de los datos:
-//   - 8 productos DISPONIBLES del gimnasio: nombres y precios de docs/productos-actuales.md
+//   - 8 productos DISPONIBLES del gimnasio: nombres y precios de docs/marketing/productos-actuales.md
 //     (tienda Wix, 2026-11-29). Precios en centavos de quetzal.
 //       · Picolinato de Cromo y Citrato de Magnesio: Q250.00 «(verificar)», no se leía bien la captura.
-//       · ABS Burner: su publicación está condicionada a la revisión de Legal (docs/catalogo-propuesto.md §7).
+//       · ABS Burner: su publicación está condicionada a la revisión de Legal (docs/marketing/catalogo-propuesto.md §7).
 //       · Existencias: el gimnasio no las ha dado. null = sin dato (se tratan como disponibles, máximo 10 por pedido).
-//   - 12 COMPLEMENTOS de docs/catalogo-propuesto.md §4.B: precio por definir con el proveedor (precio_centavos null),
+//   - 12 COMPLEMENTOS de docs/marketing/catalogo-propuesto.md §4.B: precio por definir con el proveedor (precio_centavos null),
 //     sin compra en línea: solo «Consultar por WhatsApp». Presentaciones y sabores: los sugeridos en ese documento.
-//   - Objetivos: asignación PROVISIONAL de Koda; la valida un entrenador del gimnasio (docs/ux.md §5 punto 7).
+//   - Objetivos: asignación PROVISIONAL de Koda; la valida un entrenador del gimnasio (docs/diseno/ux.md §5 punto 7).
 //   - Descripciones: textos neutros sin afirmaciones de salud; las fichas reales las redacta contenido-seo y revisa Legal.
-//   - Sin fotos: las capturas de Wix no sirven (docs/catalogo-propuesto.md §7.9).
+//   - Sin fotos: las capturas de Wix no sirven (docs/marketing/catalogo-propuesto.md §7.9).
 
 export const CATEGORIAS_DEMO = [
   { slug: 'proteinas', nombre: 'Proteínas', orden: 1 },

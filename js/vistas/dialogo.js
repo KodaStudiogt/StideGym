@@ -1,4 +1,4 @@
-// Diálogos modales con <dialog> (docs/ux.md §3.2): el foco entra al título, Esc cierra y,
+// Diálogos modales con <dialog> (docs/diseno/ux.md §3.2): el foco entra al título, Esc cierra y,
 // al cerrar, el navegador devuelve el foco al control que lo abrió.
 import { SELECTORES } from '../configuracion/selectores.js';
 

@@ -1,4 +1,4 @@
-/* Catálogo con filtros (docs/ux.md §2.2). */
+/* Catálogo con filtros (docs/diseno/ux.md §2.2). */
 .tienda { display: grid; gap: var(--space-16); }
 .tienda__cabeza { display: grid; gap: var(--space-4); }
 .tienda__barra {

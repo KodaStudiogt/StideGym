@@ -1,5 +1,5 @@
-// Filtros de la tienda guardados en la URL (docs/ux.md §1.1 y §2.2).
-// Los parámetros se validan contra listas cerradas (docs/seguridad.md S-36).
+// Filtros de la tienda guardados en la URL (docs/diseno/ux.md §1.1 y §2.2).
+// Los parámetros se validan contra listas cerradas (docs/desarrollo/seguridad.md S-36).
 import { DISPONIBILIDADES, OBJETIVOS, ORDENES } from '../configuracion/tienda.js';
 
 const GRUPOS = ['categoria', 'objetivo', 'disponibilidad'];

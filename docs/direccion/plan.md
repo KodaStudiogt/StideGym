@@ -6,12 +6,12 @@ Documentos relacionados, que preparan otros agentes en paralelo y que este plan 
 
 | Documento | Agente | Qué decide |
 | --- | --- | --- |
-| `docs/productos-actuales.md` | (transcripción del cliente) | Los 16 productos de la tienda Wix |
-| `docs/catalogo-propuesto.md` | estratega-marketing | Qué productos entran: los del gimnasio y los más vendidos del mercado |
-| `docs/finanzas.md` | analista-finanzas | Cotización, comisiones de la pasarela y de Meta, costos mensuales |
+| `docs/marketing/productos-actuales.md` | (transcripción del cliente) | Los 16 productos de la tienda Wix |
+| `docs/marketing/catalogo-propuesto.md` | estratega-marketing | Qué productos entran: los del gimnasio y los más vendidos del mercado |
+| `docs/finanzas/pasarela-y-cotizacion.md` | analista-finanzas | Cotización, comisiones de la pasarela y de Meta, costos mensuales |
 | `docs/legal/` | asesor-legal | Contrato, NDA, términos, privacidad, devoluciones, productos regulados |
-| `docs/operaciones.md` | coordinador-operaciones | Cronograma, proveedores (pasarela, envíos, Meta) y proceso de pedido |
-| `docs/ux.md` | disenador-ui | Flujos, maquetas y tokens |
+| `docs/operaciones/cronograma-y-flujo.md` | coordinador-operaciones | Cronograma, proveedores (pasarela, envíos, Meta) y proceso de pedido |
+| `docs/diseno/ux.md` | disenador-ui | Flujos, maquetas y tokens |
 
 ---
 
@@ -119,14 +119,14 @@ Las tareas T01 a T05 ya están en curso en paralelo. Ningún agente tiene más d
 
 | # | Tarea | Agente | Depende de | Criterio de aceptación |
 | --- | --- | --- | --- | --- |
-| T01 | Catálogo propuesto: productos del gimnasio y más vendidos del mercado, con categorías, variantes y precio de referencia | estratega-marketing | — (en curso) | `docs/catalogo-propuesto.md` con una lista cerrada para la v1, marcando qué productos tienen proveedor confirmado por el gimnasio |
-| T02 | Cotización del proyecto y comparación de costos: comisiones de las pasarelas en Guatemala, Meta por conversación, Supabase, Vercel y dominio | analista-finanzas | — (en curso) | `docs/finanzas.md` con la cotización y el costo mensual estimado con 50, 200 y 500 pedidos al mes |
+| T01 | Catálogo propuesto: productos del gimnasio y más vendidos del mercado, con categorías, variantes y precio de referencia | estratega-marketing | — (en curso) | `docs/marketing/catalogo-propuesto.md` con una lista cerrada para la v1, marcando qué productos tienen proveedor confirmado por el gimnasio |
+| T02 | Cotización del proyecto y comparación de costos: comisiones de las pasarelas en Guatemala, Meta por conversación, Supabase, Vercel y dominio | analista-finanzas | — (en curso) | `docs/finanzas/pasarela-y-cotizacion.md` con la cotización y el costo mensual estimado con 50, 200 y 500 pedidos al mes |
 | T03 | Contrato, NDA, términos, privacidad, devoluciones, aviso de suplementos y revisión de productos regulados («Precursor», registros sanitarios) | asesor-legal | — (en curso) | En `docs/legal/` están los borradores y un dictamen por producto dudoso (se puede vender o no) |
-| T04 | Cronograma, elección de proveedores (pasarela, mensajería, Meta), zonas y tarifas de envío, y proceso de pedido | coordinador-operaciones | — (en curso) | `docs/operaciones.md` con el cronograma, la pasarela recomendada y la tabla de zonas y tarifas |
-| T05 | Flujos y maquetas: inicio, catálogo, ficha, carrito, datos de entrega, éxito o cancelado, y panel `/admin` | disenador-ui | — (en curso) | `docs/ux.md` con maquetas móvil y escritorio y tokens con contraste AA verificado |
+| T04 | Cronograma, elección de proveedores (pasarela, mensajería, Meta), zonas y tarifas de envío, y proceso de pedido | coordinador-operaciones | — (en curso) | `docs/operaciones/cronograma-y-flujo.md` con el cronograma, la pasarela recomendada y la tabla de zonas y tarifas |
+| T05 | Flujos y maquetas: inicio, catálogo, ficha, carrito, datos de entrega, éxito o cancelado, y panel `/admin` | disenador-ui | — (en curso) | `docs/diseno/ux.md` con maquetas móvil y escritorio y tokens con contraste AA verificado |
 | T06 | Kit de marca de la tienda: logotipo en SVG, paleta, guía de fotos de producto e imagen Open Graph | disenador-marca | T05, archivos del logo del cliente | Hay archivos en `assets/marca/` y una guía de una página. Los tokens de color son coherentes con `ux.md` |
 | T07 | Crear el repositorio `KodaStudiogt/tienda-gimnasio`, las ramas, el proyecto en Vercel con previews y Supabase de pruebas y de producción | devops-despliegue | Aprobación de Koda para crear el repositorio | Un PR genera un preview y `main` despliega a staging. Los dos proyectos de Supabase existen |
-| T08 | Requisitos de seguridad: CSP, gestión de secretos, matriz de RLS, verificación de firmas, validación de entradas y límite de frecuencia | seguridad | Este plan, T07 | `docs/seguridad.md` con una lista de requisitos que se pueda verificar uno por uno |
+| T08 | Requisitos de seguridad: CSP, gestión de secretos, matriz de RLS, verificación de firmas, validación de entradas y límite de frecuencia | seguridad | Este plan, T07 | `docs/desarrollo/seguridad.md` con una lista de requisitos que se pueda verificar uno por uno |
 | T09 | Migraciones: `productos`, `variantes`, `pedidos`, `eventos`, con sus RLS e índices | desarrollador-backend | T01, T07, T08 | Las migraciones se aplican desde cero. Una prueba demuestra que la clave pública lee el catálogo publicado y no puede leer `pedidos` ni `eventos` |
 | T10 | Textos de las fichas y categorías, metadatos, Open Graph y datos estructurados `Product` | contenido-seo | T01, T03 | Existe un archivo semilla (CSV o JSON) con los textos de todos los productos de la v1, sin afirmaciones de salud que Legal haya vetado |
 | T11 | Maquetar el sitio público: inicio, catálogo con filtros, ficha con variantes, carrito en `localStorage` y botón de WhatsApp | desarrollador-frontend | T05, T06, T09 | Las páginas leen el catálogo de staging, el carrito sobrevive a una recarga y no hay estilos ni scripts en línea |
@@ -139,7 +139,7 @@ Las tareas T01 a T05 ya están en curso en paralelo. Ningún agente tiene más d
 | T18 | Edge Function `whatsapp-notificar`: plantilla al cliente si dio su consentimiento, aviso al gimnasio, reintento y registro en `eventos` | desarrollador-backend | T15, T13 con plantillas aprobadas, número de Meta verificado | En sandbox, un pago genera los dos mensajes. Si Meta falla, queda un evento de error y el pedido sigue pagado |
 | T19 | Revisión visual de la implementación frente a las maquetas | disenador-ui | T11, T16, T17 | Hay una lista de diferencias y todas quedaron cerradas o aceptadas |
 | T20 | Publicar las páginas legales y comprobar el consentimiento y los avisos en el checkout | asesor-legal | T03, T16 | Términos, privacidad, devoluciones y aviso de suplementos están enlazados en el pie y en el checkout, y Legal da su visto bueno |
-| T21 | Auditoría de seguridad: CSP, secretos fuera del repositorio, RLS, firmas, intento de manipular el precio y límite de frecuencia | seguridad | T08, T15, T16, T17, T18 | Todos los puntos de `docs/seguridad.md` están verificados y no queda ningún hallazgo alto abierto |
+| T21 | Auditoría de seguridad: CSP, secretos fuera del repositorio, RLS, firmas, intento de manipular el precio y límite de frecuencia | seguridad | T08, T15, T16, T17, T18 | Todos los puntos de `docs/desarrollo/seguridad.md` están verificados y no queda ningún hallazgo alto abierto |
 | T22 | Pruebas e2e con Playwright en sandbox: carrito, pago, webhook, WhatsApp de prueba y panel. Además responsive, teclado, lectores de pantalla y contraste AA | qa-accesibilidad | T16, T17, T18 | La suite pasa en CI sobre el preview, sin errores de accesibilidad críticos ni graves (axe) |
 | T23 | Conciliación: pedido, cobro en la pasarela, comisión y depósito neto en un pago de prueba. Validar los precios finales con IVA y el costo real de Meta | analista-finanzas | T22 | El monto del pedido, el de la pasarela y el depósito esperado coinciden, y la diferencia con la cotización queda documentada |
 | T24 | README, runbook (agregar producto, qué hacer si falla el webhook o WhatsApp, rotación de secretos), changelog y `graphify update` | documentacion | T17, T18 | El README permite levantar el proyecto desde cero y el runbook está probado por QA |

@@ -3,9 +3,9 @@
 Versión 0.1 · 29 de noviembre de 2026 · Contenido y SEO, Koda Studio.
 **Estado: BORRADOR. No se publica nada sin la revisión de Legal y la aprobación del cliente.**
 
-Fuentes: `docs/productos-actuales.md`, `docs/catalogo-propuesto.md` §4 (lista de 20), `docs/marca.md` §2 (tono), `docs/legal/suplementos.md` (afirmaciones prohibidas y avisos) y `docs/ux.md` §2.3 (estructura de la ficha).
+Fuentes: `docs/marketing/productos-actuales.md`, `docs/marketing/catalogo-propuesto.md` §4 (lista de 20), `docs/diseno/marca.md` §2 (tono), `docs/legal/suplementos.md` (afirmaciones prohibidas y avisos) y `docs/diseno/ux.md` §2.3 (estructura de la ficha).
 
-> **Nombre sin confirmar.** El cliente escribió «StideGym»; puede ser «StrideGym» (`docs/marca.md`). Todos los textos usan «StideGym». Cambiarlo es buscar y reemplazar.
+> **Nombre sin confirmar.** El cliente escribió «StideGym»; puede ser «StrideGym» (`docs/diseno/marca.md`). Todos los textos usan «StideGym». Cambiarlo es buscar y reemplazar.
 
 ---
 

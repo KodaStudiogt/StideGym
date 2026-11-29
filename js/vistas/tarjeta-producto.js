@@ -1,4 +1,4 @@
-// Tarjeta de producto (docs/ux.md §4.5). Toda la tarjeta es un enlace: el <a> está en el nombre.
+// Tarjeta de producto (docs/diseno/ux.md §4.5). Toda la tarjeta es un enlace: el <a> está en el nombre.
 import { RUTAS } from '../configuracion/tienda.js';
 import { crear } from '../utilidades/dom.js';
 import { formatearPrecio, plural } from '../utilidades/formato.js';

@@ -1,11 +1,11 @@
-// Reglas del formulario de envío (docs/ux.md §2.5) y su copia en sessionStorage.
+// Reglas del formulario de envío (docs/diseno/ux.md §2.5) y su copia en sessionStorage.
 // Los `name` de los campos son el contrato con la Edge Function crear-pago (parámetros p_* de
 // supabase/migrations/…_funciones_pedidos.sql): nombre, correo, telefono, metodo_entrega, departamento,
 // municipio, zona, direccion, referencias, nit, nombre_factura, notas, acepta_terminos, consentimiento_whatsapp.
 import { DEPARTAMENTOS, MUNICIPIOS_CON_ZONAS, ZONAS } from '../datos/guatemala.js';
 
 const CLAVE = 'stidegym.envio';
-// Solo se guarda lo que está en el formulario (docs/seguridad.md S-33). Las casillas no se guardan:
+// Solo se guarda lo que está en el formulario (docs/desarrollo/seguridad.md S-33). Las casillas no se guardan:
 // el cliente vuelve a aceptar los términos y a decidir sobre WhatsApp en cada visita.
 const CAMPOS_GUARDADOS = ['nombre', 'correo', 'telefono', 'metodo_entrega', 'departamento', 'municipio', 'zona', 'direccion', 'referencias', 'nit', 'nombre_factura', 'notas'];
 export const MAXIMO_NOTAS = 300;
@@ -31,7 +31,7 @@ function nitValido(nit) {
   return (resto === 10 ? 'K' : String(resto)) === verificador;
 }
 
-/** Valida un campo. Devuelve el mensaje de error de docs/ux.md o null. */
+/** Valida un campo. Devuelve el mensaje de error de docs/diseno/ux.md o null. */
 export function validarCampo(nombre, datos) {
   const v = (datos[nombre] ?? '').toString().trim();
   const domicilio = datos.metodo_entrega === 'domicilio';

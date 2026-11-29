@@ -4,7 +4,7 @@
 >
 > **Normas que hay que revisar:** Código de Salud (Decreto 90-97) y su reglamento; Reglamento para la Inocuidad de los Alimentos (Acuerdo Gubernativo 969-99); RTCA de etiquetado general de alimentos preenvasados y de etiquetado nutricional; normativa del Departamento de Regulación y Control de Productos Farmacéuticos y Afines (DRCPFA) sobre productos naturales y medicamentos; Ley de Protección al Consumidor y Usuario (Decreto 6-2003) sobre publicidad engañosa; Ley contra la Narcoactividad (Decreto 48-92) y listados de sustancias controladas. Hay que confirmar números, versiones y vigencia de cada norma. «verificar con abogado».
 
-Fuente del catálogo: `/home/user/tienda-gimnasio/docs/productos-actuales.md` (16 productos, casi todos de la marca Beyond, transcritos de capturas de la tienda Wix actual).
+Fuente del catálogo: `docs/marketing/productos-actuales.md` (16 productos, casi todos de la marca Beyond, transcritos de capturas de la tienda Wix actual).
 
 ---
 

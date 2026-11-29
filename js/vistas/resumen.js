@@ -1,4 +1,4 @@
-// Resumen del pedido (docs/ux.md §4.9).
+// Resumen del pedido (docs/diseno/ux.md §4.9).
 import { crear } from '../utilidades/dom.js';
 import { formatearPrecio, plural } from '../utilidades/formato.js';
 

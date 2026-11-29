@@ -1,4 +1,4 @@
-// Enlaces de WhatsApp: flotante, secundario y de texto (docs/ux.md §4.8).
+// Enlaces de WhatsApp: flotante, secundario y de texto (docs/diseno/ux.md §4.8).
 // El número sale de js/configuracion/entorno.js. Mientras esté vacío, el botón queda deshabilitado con una nota.
 import { WHATSAPP_NUMERO } from '../configuracion/entorno.js';
 import { crear } from '../utilidades/dom.js';

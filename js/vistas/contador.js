@@ -1,4 +1,4 @@
-// Contador de cantidad (docs/ux.md §4.7): «−», campo y «+», con límites y aria-disabled.
+// Contador de cantidad (docs/diseno/ux.md §4.7): «−», campo y «+», con límites y aria-disabled.
 import { crear, icono } from '../utilidades/dom.js';
 
 let secuencia = 0;

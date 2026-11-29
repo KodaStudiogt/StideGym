@@ -4,7 +4,7 @@
 
 **Estado:** borrador para revisión interna (Marketing), actualizado con la lista actual del gimnasio.
 **Preparado por:** Marketing, Koda Studio.
-**Base:** `docs/productos-actuales.md` (16 productos transcritos de las capturas de su tienda Wix, recibidas el 2026-11-29).
+**Base:** `docs/marketing/productos-actuales.md` (16 productos transcritos de las capturas de su tienda Wix, recibidas el 2026-11-29).
 **Revisiones obligatorias antes de publicar:** Legal (afirmaciones y registro sanitario), cliente (proveedores, existencias y precios).
 
 ---
@@ -23,7 +23,7 @@
 
 ## 1. Base: productos actuales del gimnasio
 
-Fuente: `docs/productos-actuales.md`. Los nombres se copian como aparecen en la tienda Wix.
+Fuente: `docs/marketing/productos-actuales.md`. Los nombres se copian como aparecen en la tienda Wix.
 
 | # | Producto | Categoría | Precio en Wix | Estado | Propuesta para la tienda nueva |
 |---|---|---|---|---|---|
@@ -302,7 +302,7 @@ No se fijan metas numéricas porque todavía no hay línea base. Se definen desp
 
 ## 8. Próximos pasos
 
-1. Pedir al gimnasio lo que queda pendiente en `docs/productos-actuales.md`: precios que faltan o hay que verificar, sabores, fotos originales, plan de reposición y nombre completo de «Precursor».
+1. Pedir al gimnasio lo que queda pendiente en `docs/marketing/productos-actuales.md`: precios que faltan o hay que verificar, sabores, fotos originales, plan de reposición y nombre completo de «Precursor».
 2. Pedir al proveedor la disponibilidad, el registro sanitario y el costo de los 12 complementos.
 3. Enviar a Legal la lista de 20, el caso de «Precursor» y el de «ABS Burner».
 4. `contenido-seo` redacta las fichas y categorías siguiendo los límites de la sección 7.

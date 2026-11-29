@@ -1,4 +1,4 @@
-// Tienda: filtros por categoría, objetivo y disponibilidad guardados en la URL (docs/ux.md §2.2).
+// Tienda: filtros por categoría, objetivo y disponibilidad guardados en la URL (docs/diseno/ux.md §2.2).
 import { SELECTORES } from '../configuracion/selectores.js';
 import { DISPONIBILIDADES, OBJETIVOS, ORDENES, RUTAS } from '../configuracion/tienda.js';
 import { obtenerCatalogo } from '../modelos/catalogo.js';

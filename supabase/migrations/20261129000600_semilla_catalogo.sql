@@ -1,6 +1,6 @@
 -- =============================================================================
 -- StideGym · 06 · Semilla del catálogo: los 8 productos DISPONIBLES de
--- docs/productos-actuales.md con su precio de Wix (IVA incluido).
+-- docs/marketing/productos-actuales.md con su precio de Wix (IVA incluido).
 --
 -- * Todos quedan NO publicados: no tienen registro sanitario ni aviso legal
 --   (docs/legal/suplementos.md §3). El trigger impide publicarlos sin ellos.

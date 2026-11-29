@@ -2,7 +2,7 @@
 const FORMATO_GTQ = new Intl.NumberFormat('es-GT', { style: 'currency', currency: 'GTQ' });
 
 /**
- * 125000 → «Q1,250.00» (docs/ux.md). Recibe centavos enteros.
+ * 125000 → «Q1,250.00» (docs/diseno/ux.md). Recibe centavos enteros.
  * Algunas versiones de ICU separan el símbolo con un espacio («Q 1,250.00»): se quita para que el
  * formato sea el mismo en todos los navegadores.
  */

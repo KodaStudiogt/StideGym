@@ -1,4 +1,4 @@
-// Ayudas para construir DOM sin innerHTML (docs/seguridad.md S-32).
+// Ayudas para construir DOM sin innerHTML (docs/desarrollo/seguridad.md S-32).
 // Todo texto entra por textContent; los atributos, por setAttribute con valores ya validados.
 
 const SVG_NS = 'http://www.w3.org/2000/svg';

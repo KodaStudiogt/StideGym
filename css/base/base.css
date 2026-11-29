@@ -81,7 +81,7 @@ h3, .titulo-3 { font-size: var(--text-h3); line-height: 1.2; }
   }
 }
 
-/* Foco: Carbón sobre claro; Tiza en bandas oscuras y de acento (docs/ux.md §3.2). */
+/* Foco: Carbón sobre claro; Tiza en bandas oscuras y de acento (docs/diseno/ux.md §3.2). */
 .banda--dark :focus-visible,
 .banda--accent :focus-visible,
 .pie :focus-visible { outline-color: var(--color-focus-inverse); }

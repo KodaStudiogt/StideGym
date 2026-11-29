@@ -1,4 +1,4 @@
-/* Botón de WhatsApp, opción A aprobada: fondo Brasa y glifo genérico blanco (docs/marca.md §6.4). */
+/* Botón de WhatsApp, opción A aprobada: fondo Brasa y glifo genérico blanco (docs/diseno/marca.md §6.4). */
 .whatsapp-flotante {
   position: fixed;
   right: var(--space-16);

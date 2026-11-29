@@ -5,17 +5,17 @@ Tienda en línea de StideGym (Guatemala): proteínas, suplementos y accesorios, 
 Proyecto de **Koda Studio**.
 
 ## Estado
-Fase de documentos cerrada; el desarrollo arranca en este repositorio.
+- Documentación por departamento en `docs/` (índice: [`docs/README.md`](docs/README.md)).
+- Identidad aprobada en `marca/`.
+- Tienda navegable con catálogo de demostración en la rama `desarrollo/v1`; pago con Recurrente y avisos por WhatsApp Cloud API pendientes de las cuentas del gimnasio.
 
-## Documentación (`docs/`)
-| Documento | Contenido |
+## Estructura
+| Carpeta | Contenido |
 | --- | --- |
-| [`plan.md`](docs/plan.md) | Alcance de la v1, arquitectura y tareas |
-| [`productos-actuales.md`](docs/productos-actuales.md) | Los 16 productos de la tienda actual (Wix) |
-| [`catalogo-propuesto.md`](docs/catalogo-propuesto.md) | Catálogo de lanzamiento, combos y ofertas |
-| [`finanzas.md`](docs/finanzas.md) | Pasarela de pago recomendada, cotización y costos |
-| [`operaciones.md`](docs/operaciones.md) | Cronograma, alta en Meta/WhatsApp y flujo de pedidos |
-| [`legal/`](docs/legal/) | Borradores de términos, privacidad, suplementos y contrato (pendientes de revisión de un abogado) |
-| [`ux.md`](docs/ux.md) | Pantallas, recorrido de compra y sistema de diseño |
+| raíz, `tienda/`, `producto/`, `carrito/`, `compra/`, `ayuda/`… | Páginas del sitio (HTML estático) |
+| `css/`, `js/`, `recursos/` | Estilos, módulos y recursos que se publican |
+| `supabase/` | Migraciones, pruebas y Edge Functions |
+| `marca/` | Archivos fuente de la identidad |
+| `docs/` | Documentación por departamento (no se publica) |
 
 Las cifras de proveedores (comisiones, tarifas de Meta, planes) están sin verificar: cada documento indica qué falta confirmar.
