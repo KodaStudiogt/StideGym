@@ -16,6 +16,8 @@ export const SELECTORES = Object.freeze({
   whatsappEnlace: s('whatsapp-enlace'),
   anunciador: s('anunciador'),
   anioActual: s('anio-actual'),
+  gimnasioDireccion: s('gimnasio-direccion'),
+  gimnasioHorario: s('gimnasio-horario'),
 
   // Inicio
   destacados: s('destacados'),
@@ -51,6 +53,7 @@ export const SELECTORES = Object.freeze({
   formularioEnvio: s('formulario-envio'),
   resumenErrores: s('resumen-errores'),
   bloqueDireccion: s('bloque-direccion'),
+  recogerDetalle: s('recoger-detalle'),
   campoZona: s('campo-zona'),
   campoNombreFactura: s('campo-nombre-factura'),
   anuncioMunicipios: s('anuncio-municipios'),

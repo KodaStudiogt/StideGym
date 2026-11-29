@@ -14,7 +14,7 @@ export async function iniciar() {
     // (docs/marketing/catalogo-propuesto.md §7.5).
     const destacados = productos.filter((p) => p.disponibilidad === 'disponible').slice(0, 8);
     if (!destacados.length) { banda.hidden = true; return; }
-    vaciar(rejilla).append(...destacados.map(tarjetaProducto));
+    vaciar(rejilla).append(...destacados.map((p) => tarjetaProducto(p)));
     rejilla.setAttribute('aria-busy', 'false');
   } catch {
     banda.hidden = true;

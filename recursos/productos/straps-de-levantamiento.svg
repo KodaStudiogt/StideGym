@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-labelledby="titulo">
+  <title id="titulo">Ilustración de Straps, Par</title>
+  <!-- Ilustración propia de Koda Studio para el catálogo de demostración de StideGym. Envase y etiqueta genéricos:
+       no reproduce el logotipo ni el diseño de ninguna marca real. Sustituir por la foto real del producto. -->
+  <g transform="rotate(-10 200 200) translate(-40 0)"><rect x="178" y="54" width="44" height="236" rx="6" fill="#C2410C"/><rect x="186" y="62" width="28" height="220" rx="4" fill="none" stroke="#F4F2EE" stroke-width="2" stroke-dasharray="6 5" opacity="0.7"/><path d="M178 230 Q150 262 178 296 H222 Q250 262 222 230 Z" fill="#15171C"/><path d="M188 248 Q174 264 188 284 H212 Q226 264 212 248 Z" fill="#E7E4DE"/></g>
+  <g transform="rotate(10 200 200) translate(40 0)"><rect x="178" y="54" width="44" height="236" rx="6" fill="#C2410C"/><rect x="186" y="62" width="28" height="220" rx="4" fill="none" stroke="#F4F2EE" stroke-width="2" stroke-dasharray="6 5" opacity="0.7"/><path d="M178 230 Q150 262 178 296 H222 Q250 262 222 230 Z" fill="#15171C"/><path d="M188 248 Q174 264 188 284 H212 Q226 264 212 248 Z" fill="#E7E4DE"/></g>
+  <rect x="118.0" y="268" width="164" height="92" rx="6" fill="#15171C"/>
+  <text x="200" y="286.3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.5" fill="#F4F2EE" fill-opacity="0.8" text-anchor="middle">ACCESORIO</text>
+  <text x="200" y="326.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#F4F2EE" text-anchor="middle">Straps</text>
+  <rect x="178" y="333.3" width="44" height="3" rx="1.5" fill="#FF6B2C"/>
+  <text x="200" y="352.3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="600" letter-spacing="1" fill="#F4F2EE" text-anchor="middle">PAR</text>
+  <text x="388" y="390" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="0.5" fill="#57534C" text-anchor="end">Imagen ilustrativa</text>
+</svg>

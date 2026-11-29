@@ -26,10 +26,14 @@ export const ORDENES = Object.freeze([
 export const MAXIMO_POR_LINEA = 10;
 export const MAXIMO_LINEAS = 20;
 
-// Recoger en el gimnasio (TODO: dirección y horario reales; los entrega el gimnasio, docs/diseno/ux.md §5 punto 11).
+// Recoger en el gimnasio. DATOS DE DEMOSTRACIÓN: el gimnasio aún no tiene una dirección pública
+// (TODO: dirección y horario reales; los entrega el gimnasio, docs/diseno/ux.md §5 punto 11).
+// Mientras `provisional` sea true o la franja «Catálogo de demostración» esté activa, la interfaz
+// los marca como provisionales (js/controladores/comun.js).
 export const RECOGER_EN_GIMNASIO = Object.freeze({
-  direccion: 'Dirección del gimnasio por confirmar',
-  horario: 'Horario por confirmar',
+  direccion: 'StideGym · Dirección de demostración, Zona 10, Ciudad de Guatemala',
+  horario: 'Lunes a sábado, 6:00 a 21:00 (demostración)',
+  provisional: true,
 });
 
 export const RUTAS = Object.freeze({

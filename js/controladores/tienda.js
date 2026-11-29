@@ -12,6 +12,8 @@ import { tarjetaProducto } from '../vistas/tarjeta-producto.js';
 import { prepararWhatsApp } from '../vistas/whatsapp.js';
 
 const POR_PAGINA = 12;
+// Tarjetas de la primera pantalla (fila superior en escritorio): su imagen se carga sin diferir.
+const TARJETAS_PRIORITARIAS = 4;
 const escritorio = window.matchMedia('(min-width: 900px)');
 
 export async function iniciar() {
@@ -130,7 +132,7 @@ export async function iniciar() {
     el.orden.value = estado.orden;
 
     el.rejilla.setAttribute('aria-busy', 'false');
-    vaciar(el.rejilla).append(...resultado.slice(0, mostrados).map(tarjetaProducto));
+    vaciar(el.rejilla).append(...resultado.slice(0, mostrados).map((p, i) => tarjetaProducto(p, { prioritaria: i < TARJETAS_PRIORITARIAS })));
     vaciar(el.estado);
 
     if (!resultado.length) {

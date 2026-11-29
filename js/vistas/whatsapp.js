@@ -1,5 +1,5 @@
 // Enlaces de WhatsApp: flotante, secundario y de texto (docs/diseno/ux.md §4.8).
-// El número sale de js/configuracion/entorno.js. Mientras esté vacío, el botón queda deshabilitado con una nota.
+// El número sale de js/configuracion/entorno.js. Si estuviera vacío o no fuera válido, el botón queda deshabilitado con una nota.
 import { WHATSAPP_NUMERO } from '../configuracion/entorno.js';
 import { crear } from '../utilidades/dom.js';
 
@@ -8,6 +8,14 @@ const NOTA_SIN_NUMERO = 'Pronto podrá escribirnos por WhatsApp: el número del 
 let contadorNotas = 0;
 
 export const WHATSAPP_CONFIGURADO = NUMERO_VALIDO.test(WHATSAPP_NUMERO);
+
+// Guatemala (+502) usa números de 8 dígitos. El número de prueba del cliente tiene 7: se usa tal cual,
+// pero en desarrollo (localhost) se avisa por consola para no olvidar sustituirlo por el definitivo.
+const NUMERO_GUATEMALA = /^502[0-9]{8}$/;
+const EN_DESARROLLO = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
+if (EN_DESARROLLO && WHATSAPP_NUMERO.startsWith('502') && !NUMERO_GUATEMALA.test(WHATSAPP_NUMERO)) {
+  console.warn(`WHATSAPP_NUMERO (${WHATSAPP_NUMERO}) no tiene 8 dígitos después del 502: es el número de prueba del cliente; sustitúyalo por el definitivo en js/configuracion/entorno.js.`);
+}
 
 /** https://wa.me/<número>?text=<mensaje> o null si no hay número válido. */
 export function enlaceWhatsApp(mensaje) {

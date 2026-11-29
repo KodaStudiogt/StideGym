@@ -2,7 +2,7 @@
 import { RUTAS } from '../configuracion/tienda.js';
 import { crear, icono, textoOculto } from '../utilidades/dom.js';
 import { aSlug, formatearPrecio } from '../utilidades/formato.js';
-import { fotoPendiente, tarjetaProducto } from './tarjeta-producto.js';
+import { imagenProducto, tarjetaProducto } from './tarjeta-producto.js';
 
 export function migas(producto) {
   const separador = () => crear('span', { clase: 'migas__separador', texto: '/', atributos: { 'aria-hidden': 'true' } });
@@ -98,12 +98,13 @@ export function relacionados(productos) {
   if (!productos.length) return null;
   return crear('section', { clase: 'relacionados', atributos: { 'aria-labelledby': 'titulo-relacionados' } }, [
     crear('h2', { texto: 'También le puede interesar', atributos: { id: 'titulo-relacionados' } }),
-    crear('ul', { clase: 'desplazable desplazable--escritorio-rejilla' }, productos.map(tarjetaProducto)),
+    crear('ul', { clase: 'desplazable desplazable--escritorio-rejilla' }, productos.map((p) => tarjetaProducto(p))),
   ]);
 }
 
 export function galeria(producto) {
-  return crear('div', { clase: 'galeria' }, [fotoPendiente(producto)]);
+  // La imagen principal está en la primera pantalla: sin carga diferida.
+  return crear('div', { clase: 'galeria' }, [imagenProducto(producto, { prioritaria: true })]);
 }
 
 export function productoInexistente() {

@@ -155,6 +155,7 @@
 }
 .pie__grupo h2 { font-size: var(--text-h3); margin-bottom: var(--space-8); }
 .pie__grupo ul { list-style: none; padding: 0; }
+.pie__provisional { margin-bottom: var(--space-4); }
 .pie a {
   display: inline-flex;
   align-items: center;

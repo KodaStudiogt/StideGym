@@ -22,6 +22,7 @@
   background: var(--color-surface-alt);
 }
 .tarjeta__media img { width: 100%; height: 100%; object-fit: contain; }
+.imagen-producto { display: block; max-width: 100%; height: auto; }
 .foto-pendiente {
   display: grid;
   gap: var(--space-4);

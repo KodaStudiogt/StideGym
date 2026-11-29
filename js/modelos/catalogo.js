@@ -48,6 +48,23 @@ function normalizarVariante(fila) {
   });
 }
 
+// Imágenes locales del catálogo de demostración (ilustraciones en recursos/productos/).
+const RUTA_IMAGEN_LOCAL = /^\/recursos\/productos\/[a-z0-9-]+\.(svg|webp|jpg|png)$/;
+
+function normalizarImagen(fila) {
+  const ruta = texto(fila?.ruta);
+  const alt = texto(fila?.alt);
+  // TODO (Supabase): las rutas del bucket se convierten en {supabaseUrl}/storage/v1/object/public/<bucket>/<ruta>.
+  if (!ruta || !alt || !RUTA_IMAGEN_LOCAL.test(ruta)) return null;
+  return Object.freeze({
+    src: ruta,
+    alt,
+    ancho: entero(fila.ancho) || 400,
+    alto: entero(fila.alto) || 400,
+    orden: Number(fila.orden) || 0,
+  });
+}
+
 function normalizarProducto(fila) {
   const variantes = (fila.variantes ?? []).map(normalizarVariante);
   const conPrecio = variantes.filter((v) => !v.precioPorDefinir);
@@ -74,7 +91,7 @@ function normalizarProducto(fila) {
     avisoLegal: texto(fila.aviso_legal),
     orden: Number(fila.orden) || 0,
     publicadoEn: texto(fila.publicado_en) ?? '',
-    imagenes: Object.freeze([]), // TODO: fotos desde Supabase Storage (img-src ya permite el bucket público).
+    imagenes: Object.freeze((fila.imagenes ?? []).map(normalizarImagen).filter(Boolean).sort((a, b) => a.orden - b.orden)),
     variantes: Object.freeze(variantes),
     disponibilidad,
     precioDesdeCentavos: precios.length ? Math.min(...precios) : null,
