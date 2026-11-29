@@ -2,7 +2,7 @@
 
 Tienda en línea de StideGym (gimnasio en Guatemala): proteínas, suplementos y accesorios, con carrito en el navegador, pago con tarjeta en el checkout alojado de Recurrente y avisos por WhatsApp Cloud API. Proyecto de Koda Studio para el cliente; las cuentas (Vercel, Supabase, Recurrente, Meta, dominio) son del gimnasio.
 
-Alcance, arquitectura y tareas: `docs/plan.md`. Rutas, pantallas y sistema de diseño: `docs/ux.md`. Despliegue: `docs/despliegue.md`.
+Alcance, arquitectura y tareas: `docs/direccion/plan.md`. Rutas, pantallas y sistema de diseño: `docs/diseno/ux.md`. Despliegue: `docs/desarrollo/despliegue.md`.
 
 ## Stack
 - **Front:** sitio estático en Vercel. HTML + CSS + ES modules, **sin build ni bundler**. Lo que está en el repo es lo que se publica (salvo lo excluido en `.vercelignore`).
@@ -12,7 +12,7 @@ Alcance, arquitectura y tareas: `docs/plan.md`. Rutas, pantallas y sistema de di
 - **Mensajería:** WhatsApp Cloud API (plantillas aprobadas) y enlaces `wa.me` para consultas.
 
 ## Estructura
-- `index.html` y una carpeta con `index.html` por ruta de `docs/ux.md` (`tienda/`, `producto/`, `carrito/`, `compra/...`, `ayuda/...`, `terminos/`, `privacidad/`), `404.html` y `admin/`.
+- `index.html` y una carpeta con `index.html` por ruta de `docs/diseno/ux.md` (`tienda/`, `producto/`, `carrito/`, `compra/...`, `ayuda/...`, `terminos/`, `privacidad/`), `404.html` y `admin/`.
 - `css/base/` (`tokens.css`, `reset.css`), `css/componentes/`, `css/diseno/`.
 - `js/configuracion/` (`selectores.js`, `entorno.js`), `js/modelos/`, `js/vistas/`, `js/controladores/`, `js/utilidades/`; entrada en `js/principal.js`.
 - `recursos/`: imágenes, iconos y fuentes que se publican.
@@ -28,7 +28,7 @@ Alcance, arquitectura y tareas: `docs/plan.md`. Rutas, pantallas y sistema de di
 6. **RLS siempre activa:** la clave pública solo lee productos publicados y variantes activas; nadie sin sesión lee ni escribe `pedidos` ni `eventos`.
 
 ## Diseño
-Sale de `docs/ux.md` (estructura, pantallas, tokens, accesibilidad WCAG 2.2 AA) y de la identidad del gimnasio en `marca/` (llegará en breve; hasta entonces los tokens usan la paleta gris provisional de `docs/ux.md` 4.1). Reglas: bandas a sangre, etiquetas mono en mayúsculas, radios ≤ 12 px, sin sombras ni degradados; trato de «usted».
+Sale de `docs/diseno/ux.md` (estructura, pantallas, tokens, accesibilidad WCAG 2.2 AA) y de la identidad del gimnasio en `marca/` y `docs/diseno/marca.md` (aprobada por el cliente: Carbón, Brasa y Chispa; Archivo, Inter y JetBrains Mono alojadas en `recursos/fuentes/`). Reglas: bandas a sangre, etiquetas mono en mayúsculas, radios ≤ 12 px, sin sombras ni degradados; trato de «usted».
 
 ## Cómo probar en local
 - **Sitio:** servir la raíz con cualquier servidor estático, por ejemplo `python3 -m http.server 8000` y abrir `http://localhost:8000/`. Ojo: un servidor local no aplica las cabeceras de `vercel.json` (CSP incluida) ni el rewrite de `/producto/<slug>/`; la CSP se comprueba en un preview de Vercel.

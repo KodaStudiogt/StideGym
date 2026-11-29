@@ -1,0 +1,110 @@
+/* Tarjeta de producto, objetivo y categoría; insignias; esqueletos (docs/diseno/ux.md §4.5 y §4.10). */
+.tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: var(--border-1) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--duration-fast);
+}
+.tarjeta:hover { border-color: var(--color-border-strong); }
+.tarjeta:has(a:focus-visible) { outline: var(--border-2) solid var(--color-focus); outline-offset: 2px; }
+.tarjeta a:focus-visible { outline: none; }
+.tarjeta__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: var(--space-12);
+  background: var(--color-surface-alt);
+}
+.tarjeta__media img { width: 100%; height: 100%; object-fit: contain; }
+.imagen-producto { display: block; max-width: 100%; height: auto; }
+.foto-pendiente {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+.foto-pendiente__marca { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-h3); color: var(--color-text); line-height: 1.1; }
+.tarjeta__insignias { position: absolute; top: var(--space-8); left: var(--space-8); display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.tarjeta__cuerpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-12);
+}
+.tarjeta__marca { color: var(--color-text-muted); }
+.tarjeta__nombre {
+  display: -webkit-box;
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  letter-spacing: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.tarjeta__nombre a { color: var(--color-text); text-decoration: none; }
+.tarjeta__nombre a::after { content: ""; position: absolute; inset: 0; }
+.tarjeta__variantes { color: var(--color-text-muted); font-size: var(--text-body-sm); line-height: 1.4; }
+.tarjeta__precio { margin-top: auto; padding-top: var(--space-8); font-size: var(--text-price); line-height: 1.2; }
+.tarjeta__precio--consultar { font-size: var(--text-body-sm); font-weight: var(--weight-medium); color: var(--color-text-muted); }
+.tarjeta--agotada .tarjeta__media > :not(.tarjeta__insignias) { opacity: 0.6; }
+@media (min-width: 900px) {
+  .tarjeta__cuerpo { padding: var(--space-16); }
+}
+
+.insignia {
+  display: inline-block;
+  padding: var(--space-4) var(--space-8);
+  border: var(--border-1) solid var(--color-text);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.insignia--agotado { background: var(--color-badge-out-bg); border-color: var(--color-badge-out-bg); color: var(--color-badge-out-text); }
+.insignia--oferta { background: var(--color-badge-sale-bg); border-color: var(--color-badge-sale-bg); color: var(--color-badge-sale-text); }
+
+/* Bloques de objetivo y categoría (inicio) */
+.bloque-enlace {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-height: 120px;
+  height: 100%;
+  padding: var(--space-16);
+  background: var(--color-surface);
+  border: var(--border-1) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color var(--duration-fast);
+}
+.bloque-enlace:hover { border-color: var(--color-border-strong); }
+.bloque-enlace .etiqueta { color: var(--color-text-muted); }
+.bloque-enlace p:last-child { color: var(--color-text-muted); font-size: var(--text-body-sm); line-height: 1.4; }
+.bloque-enlace--categoria { min-height: 140px; justify-content: space-between; }
+@media (min-width: 900px) {
+  .bloque-enlace { padding: var(--space-20); }
+}
+
+/* Puntos de «Por qué comprar aquí» */
+.punto .etiqueta { margin-bottom: var(--space-12); }
+.punto h3 { margin-bottom: var(--space-8); }
+
+/* Esqueleto de carga (estático con movimiento reducido: no hay animación) */
+.esqueleto { display: block; background: var(--color-skeleton); border-radius: var(--radius-sm); }
+.esqueleto--media { aspect-ratio: 1; border-radius: 0; }
+.esqueleto--linea { height: 1rem; margin-top: var(--space-8); }
+.esqueleto--corta { width: 50%; }
+.tarjeta--esqueleto { border-color: var(--color-border); }
+.tarjeta--esqueleto .tarjeta__cuerpo { gap: 0; }

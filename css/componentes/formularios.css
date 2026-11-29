@@ -1,0 +1,150 @@
+/* Campos, selectores, casillas, mosaicos, selector de variante y contador (docs/diseno/ux.md §3.4, §4.6, §4.7, §4.10). */
+fieldset { min-width: 0; padding: 0; border: 0; }
+legend { padding: 0; }
+
+.campo { display: grid; gap: var(--space-4); }
+.campo + .campo, .campo + .fila-campos, .fila-campos + .campo { margin-top: var(--space-20); }
+.campo__etiqueta { font-size: var(--text-body-sm); font-weight: var(--weight-medium); line-height: 1.4; }
+.campo__ayuda { color: var(--color-text-muted); font-size: var(--text-body-sm); line-height: 1.4; }
+.campo__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  color: var(--color-error);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+}
+.campo__error .icono { margin-top: 1px; }
+
+.entrada {
+  width: 100%;
+  min-height: var(--control-h);
+  padding: var(--space-12) var(--space-16);
+  border: var(--border-1) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: max(16px, var(--text-body-sm));
+  line-height: 1.4;
+}
+textarea.entrada { min-height: 6rem; resize: vertical; }
+.entrada[aria-invalid="true"] { border: var(--border-2) solid var(--color-error); padding: calc(var(--space-12) - 1px) calc(var(--space-16) - 1px); }
+
+.selector { position: relative; }
+.selector .entrada { appearance: none; padding-right: var(--space-56); }
+.selector::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--space-20);
+  width: 10px;
+  height: 10px;
+  border-right: var(--border-2) solid var(--color-text);
+  border-bottom: var(--border-2) solid var(--color-text);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.telefono { display: flex; }
+.telefono__prefijo {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--space-16);
+  border: var(--border-1) solid var(--color-border-strong);
+  border-right: 0;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  background: var(--color-surface-alt);
+  font-variant-numeric: tabular-nums;
+}
+.telefono .entrada { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+
+/* Casilla */
+.casilla { display: flex; align-items: flex-start; gap: var(--space-12); min-height: var(--control-h-min); padding-block: var(--space-8); }
+.casilla input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--color-accent); }
+.casilla label { line-height: 1.4; }
+.casilla a { color: var(--color-accent); text-decoration: underline; }
+
+/* Grupos de opciones: radios nativos ocultos, estilo en la etiqueta */
+.opciones { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.opciones--mosaico { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.opciones--apiladas { display: grid; grid-template-columns: 1fr; }
+@media (min-width: 900px) {
+  .opciones--mosaico { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .opciones--apiladas.opciones--dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.opcion { position: relative; display: flex; }
+.opcion input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opcion__caja {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--control-h-min);
+  padding: var(--space-8) var(--space-16);
+  border: var(--border-1) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  line-height: 1.3;
+  cursor: pointer;
+}
+.opciones--mosaico .opcion__caja,
+.opciones--apiladas .opcion__caja {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 64px;
+  padding: var(--space-12);
+  padding-right: var(--space-40);
+  border-radius: var(--radius-md);
+}
+.opcion__principal { font-weight: var(--weight-bold); }
+.opcion__detalle { color: var(--color-text-muted); font-size: var(--text-body-sm); }
+.opcion__check { display: none; }
+.opcion input:checked + .opcion__caja { border: var(--border-2) solid var(--color-text); padding-left: calc(var(--space-16) - 1px); }
+.opciones--mosaico .opcion input:checked + .opcion__caja,
+.opciones--apiladas .opcion input:checked + .opcion__caja { padding: calc(var(--space-12) - 1px); padding-right: calc(var(--space-40) - 1px); }
+.opcion input:checked + .opcion__caja .opcion__check { display: inline-block; }
+.opciones--mosaico .opcion__check,
+.opciones--apiladas .opcion__check { position: absolute; top: var(--space-12); right: var(--space-12); }
+.opcion input:focus-visible + .opcion__caja { outline: var(--border-2) solid var(--color-focus); outline-offset: 2px; }
+.opcion input:disabled + .opcion__caja,
+.opcion input[aria-disabled="true"] + .opcion__caja { border-style: dashed; color: var(--color-text-muted); cursor: not-allowed; text-decoration: line-through; }
+
+/* Casillas de filtro */
+.filtro-opcion { display: flex; align-items: center; gap: var(--space-12); min-height: var(--control-h-min); }
+.filtro-opcion input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--color-accent); }
+.filtro-opcion__conteo { color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.filtro-opcion--vacia label { color: var(--color-text-muted); }
+
+/* Contador de cantidad */
+.contador {
+  display: inline-grid;
+  grid-template-columns: repeat(3, var(--control-h));
+  height: var(--control-h);
+  border: var(--border-1) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+.contador--compacto { grid-template-columns: repeat(3, var(--control-h-min)); height: var(--control-h-min); }
+.contador__boton {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: var(--color-transparent);
+  color: var(--color-text);
+}
+.contador__boton[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; }
+.contador__campo {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-inline: var(--border-1) solid var(--color-border);
+  background: var(--color-transparent);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}

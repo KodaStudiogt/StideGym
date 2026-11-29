@@ -1,0 +1,70 @@
+/* Carrito, resumen del pedido y paso de envío (docs/diseno/ux.md §2.4, §2.5 y §4.9). */
+.titulo-pagina { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-8) var(--space-12); margin-bottom: var(--space-24); }
+.titulo-pagina__conteo { color: var(--color-text-muted); font-size: var(--text-body); font-family: var(--font-body); font-weight: var(--weight-regular); letter-spacing: 0; }
+
+.disposicion-carrito { display: grid; gap: var(--space-32); align-items: start; }
+@media (min-width: 900px) {
+  .disposicion-carrito { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-24); }
+  .disposicion-carrito > :first-child { grid-column: span 8; }
+  .disposicion-carrito > :last-child { grid-column: span 4; position: sticky; top: calc(var(--header-h) + var(--space-24)); }
+  .disposicion-compra > :first-child { grid-column: span 7; }
+  .disposicion-compra > :last-child { grid-column: span 5; }
+}
+
+.lineas { list-style: none; padding: 0; border-top: var(--border-1) solid var(--color-border); }
+.linea {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: var(--space-12);
+  padding-block: var(--space-16);
+  border-bottom: var(--border-1) solid var(--color-border);
+}
+.linea__media { width: 80px; height: 80px; border-radius: var(--radius-md); background: var(--color-surface-alt); }
+.linea__datos { display: grid; gap: var(--space-4); }
+.linea__marca { color: var(--color-text-muted); }
+.linea__nombre { color: var(--color-text); font-weight: var(--weight-medium); text-decoration: underline; text-underline-offset: 0.15em; }
+.linea__variante, .linea__unitario { color: var(--color-text-muted); font-size: var(--text-body-sm); }
+.linea__controles { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8); margin-top: var(--space-8); }
+.linea__subtotal { margin-left: auto; font-size: var(--text-price); }
+.linea--agotada .linea__subtotal { color: var(--color-text-muted); text-decoration: line-through; }
+.linea--quitada { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); padding-block: var(--space-16); border-bottom: var(--border-1) solid var(--color-border); }
+
+.resumen {
+  padding: var(--space-20);
+  border: var(--border-1) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.resumen h2 { font-size: var(--text-h3); margin-bottom: var(--space-16); }
+.resumen__filas { display: grid; gap: var(--space-12); }
+.resumen__fila { display: flex; justify-content: space-between; gap: var(--space-16); }
+.resumen__fila dd { font-variant-numeric: tabular-nums; text-align: right; }
+.resumen__fila--total { padding-top: var(--space-12); border-top: var(--border-1) solid var(--color-border); align-items: baseline; }
+.resumen__fila--total dt { font-weight: var(--weight-bold); }
+.resumen__fila--total dd { font-size: var(--text-price-lg); font-weight: var(--weight-bold); }
+.resumen__acciones { display: grid; gap: var(--space-12); margin-top: var(--space-20); }
+.resumen__lineas { list-style: none; padding: 0; display: grid; gap: var(--space-12); margin-bottom: var(--space-16); padding-bottom: var(--space-16); border-bottom: var(--border-1) solid var(--color-border); }
+.resumen__lineas li { display: flex; justify-content: space-between; gap: var(--space-12); font-size: var(--text-body-sm); }
+.resumen-plegable summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--control-h);
+  padding-inline: var(--space-16);
+  border: var(--border-1) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+.resumen-plegable[open] summary { margin-bottom: var(--space-12); }
+
+/* Paso de envío */
+.paso { margin-bottom: var(--space-8); color: var(--color-text-muted); }
+.bloque-formulario { padding-block: var(--space-24); border-top: var(--border-1) solid var(--color-border); }
+.bloque-formulario:first-of-type { border-top: 0; padding-top: 0; }
+.bloque-formulario > legend, .bloque-formulario > h2 { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-h3); margin-bottom: var(--space-16); }
+.bloque-formulario > legend { float: left; width: 100%; }
+.bloque-formulario > legend + * { clear: both; }
+.contador-caracteres { color: var(--color-text-muted); font-size: var(--text-body-sm); text-align: right; font-variant-numeric: tabular-nums; }
+.formulario__envio { display: grid; gap: var(--space-12); margin-top: var(--space-8); }

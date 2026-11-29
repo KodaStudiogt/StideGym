@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-labelledby="titulo">
+  <title id="titulo">Ilustración de Bandas, 3 a 5 intensidades</title>
+  <!-- Ilustración propia de Koda Studio para el catálogo de demostración de StideGym. Envase y etiqueta genéricos:
+       no reproduce el logotipo ni el diseño de ninguna marca real. Sustituir por la foto real del producto. -->
+  <ellipse cx="170" cy="170" rx="112" ry="74" fill="none" stroke="#15171C" stroke-width="22" transform="rotate(-14 170 170)"/>
+  <ellipse cx="226" cy="184" rx="108" ry="70" fill="none" stroke="#C2410C" stroke-width="18" transform="rotate(10 226 184)"/>
+  <ellipse cx="196" cy="222" rx="104" ry="64" fill="none" stroke="#FF6B2C" stroke-width="14" transform="rotate(-4 196 222)"/>
+  <rect x="112.0" y="276" width="176" height="92" rx="6" fill="#15171C"/>
+  <text x="200" y="294.9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.5" fill="#F4F2EE" fill-opacity="0.8" text-anchor="middle">ACCESORIO</text>
+  <text x="200" y="334.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#F4F2EE" text-anchor="middle">Bandas</text>
+  <rect x="178" y="341.9" width="44" height="3" rx="1.5" fill="#FF6B2C"/>
+  <text x="200" y="359.7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.8" font-weight="600" letter-spacing="1" fill="#F4F2EE" text-anchor="middle">3 A 5 INTENSIDADES</text>
+  <text x="388" y="390" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="0.5" fill="#57534C" text-anchor="end">Imagen ilustrativa</text>
+</svg>

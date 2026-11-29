@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-labelledby="titulo">
+  <title id="titulo">Ilustración de Protein Crisp, Unidad · caja 10</title>
+  <!-- Ilustración propia de Koda Studio para el catálogo de demostración de StideGym. Envase y etiqueta genéricos:
+       no reproduce el logotipo ni el diseño de ninguna marca real. Sustituir por la foto real del producto. -->
+  <g transform="rotate(-8 200 200)">
+  <rect x="78" y="150" width="244" height="100" fill="#15171C"/>
+  <path d="M70 150 L70 150 L56 160 L70 170 L56 180 L70 190 L56 200 L70 210 L56 220 L70 230 L56 240 L70 250 H86 V150 Z" fill="#78736A"/>
+  <path d="M330 150 L330 150 L344 160 L330 170 L344 180 L330 190 L344 200 L330 210 L344 220 L330 230 L344 240 L330 250 H314 V150 Z" fill="#78736A"/>
+  <rect x="86" y="150" width="228" height="6" fill="#F4F2EE" opacity="0.25"/>
+  <rect x="116.0" y="160" width="168" height="80" rx="6" fill="#FF6B2C"/>
+  <text x="200" y="179.3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.5" fill="#15171C" fill-opacity="0.8" text-anchor="middle">BARRA CRUJIENTE</text>
+  <text x="200" y="206.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17.4" font-weight="800" fill="#15171C" text-anchor="middle">Protein Crisp</text>
+  <rect x="178" y="213.7" width="44" height="3" rx="1.5" fill="#F4F2EE"/>
+  <text x="200" y="232.4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.7" font-weight="600" letter-spacing="1" fill="#15171C" text-anchor="middle">UNIDAD · CAJA 10</text>
+  </g>
+  <text x="388" y="390" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="0.5" fill="#57534C" text-anchor="end">Imagen ilustrativa</text>
+</svg>

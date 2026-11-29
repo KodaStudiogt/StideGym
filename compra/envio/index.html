@@ -6,14 +6,159 @@
   <title>Datos de envío · StideGym</title>
   <meta name="description" content="Paso 1 de 2: datos de contacto, entrega y facturación.">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#15171C">
+  <link rel="icon" href="/recursos/marca/isotipo.svg" type="image/svg+xml">
+  <link rel="preload" href="/recursos/fuentes/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/recursos/fuentes/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/base/tokens.css">
+  <link rel="stylesheet" href="/css/base/fuentes.css">
   <link rel="stylesheet" href="/css/base/reset.css">
+  <link rel="stylesheet" href="/css/base/base.css">
+  <link rel="stylesheet" href="/css/diseno/disposicion.css">
+  <link rel="stylesheet" href="/css/componentes/botones.css">
+  <link rel="stylesheet" href="/css/componentes/tarjetas.css">
+  <link rel="stylesheet" href="/css/componentes/avisos.css">
+  <link rel="stylesheet" href="/css/componentes/formularios.css">
+  <link rel="stylesheet" href="/css/componentes/dialogos.css">
+  <link rel="stylesheet" href="/css/componentes/whatsapp.css">
+  <link rel="stylesheet" href="/css/componentes/carrito.css">
   <script type="module" src="/js/principal.js"></script>
 </head>
-<body>
-  <!-- TODO: Paso 1 (docs/ux.md 2.5): contacto, entrega (zona o recogida), facturación y consentimiento para WhatsApp. Sin botón flotante de WhatsApp. -->
-  <main id="contenido">
-    <h1>Datos de envío · StideGym</h1>
+<body data-pagina="envio">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <p class="aviso-demo" data-js="aviso-demo" hidden><span class="etiqueta">Catálogo de demostración</span> <span>Productos y precios provisionales; aún no se procesan pagos.</span></p>
+  <header class="cabecera cabecera--compra">
+    <div class="contenedor cabecera__interior">
+      <a class="cabecera__logo" href="/"><img src="/recursos/marca/logo-horizontal.svg" alt="StideGym, ir al inicio (su carrito se guarda)" width="140" height="28"></a>
+      <p class="cabecera__paso etiqueta">Paso 1 de 2 · Envío</p>
+      <a class="enlace-suelto cabecera__ayuda" data-js="whatsapp-enlace" data-mensaje="compra"><svg class="icono icono--sm" aria-hidden="true" focusable="false"><use href="/recursos/iconos.svg#chat"></use></svg><span>¿Necesita ayuda? WhatsApp</span><span class="visualmente-oculto"> (se abre en WhatsApp)</span></a>
+    </div>
+  </header>
+  <!-- Paso 1 (docs/diseno/ux.md 2.5). Los name son el contrato con crear-pago. Sin botón flotante de WhatsApp. -->
+  <main id="contenido" tabindex="-1">
+    <div class="contenedor banda--compacta">
+      <p class="paso etiqueta">Paso 1 de 2 · Envío</p>
+      <h1 class="titulo-pagina">Datos de envío</h1>
+      <div class="disposicion-carrito disposicion-compra">
+        <form class="formulario" data-js="formulario-envio" novalidate aria-labelledby="titulo-formulario">
+          <h2 id="titulo-formulario" class="visualmente-oculto">Formulario de envío</h2>
+          <div class="aviso aviso--error" data-js="resumen-errores" role="alert" tabindex="-1" hidden></div>
+
+          <fieldset class="bloque-formulario">
+            <legend>Contacto</legend>
+            <div class="campo" data-campo>
+              <label class="campo__etiqueta" for="nombre">Nombre completo</label>
+              <input class="entrada" id="nombre" name="nombre" type="text" autocomplete="name" maxlength="120" required>
+            </div>
+            <div class="campo" data-campo>
+              <label class="campo__etiqueta" for="correo">Correo electrónico</label>
+              <input class="entrada" id="correo" name="correo" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="ayuda-correo">
+              <p class="campo__ayuda" id="ayuda-correo">Ahí le enviaremos la confirmación.</p>
+            </div>
+            <div class="campo" data-campo>
+              <label class="campo__etiqueta" for="telefono">Teléfono</label>
+              <div class="telefono"><span class="telefono__prefijo" aria-hidden="true">+502</span><input class="entrada" id="telefono" name="telefono" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="9" required aria-describedby="ayuda-telefono"></div>
+              <p class="campo__ayuda" id="ayuda-telefono">Para coordinar la entrega. 8 dígitos, sin el +502.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="bloque-formulario" data-campo>
+            <legend>Entrega</legend>
+            <div class="opciones opciones--apiladas opciones--dos">
+              <div class="opcion"><input type="radio" id="entrega-domicilio" name="metodo_entrega" value="domicilio" checked><label class="opcion__caja" for="entrega-domicilio"><svg class="icono icono--sm opcion__check" aria-hidden="true" focusable="false"><use href="/recursos/iconos.svg#check"></use></svg><span class="opcion__principal">Envío a domicilio</span><span class="opcion__detalle">Costo y plazo por confirmar</span></label></div>
+              <div class="opcion"><input type="radio" id="entrega-recoger" name="metodo_entrega" value="recoger"><label class="opcion__caja" for="entrega-recoger"><svg class="icono icono--sm opcion__check" aria-hidden="true" focusable="false"><use href="/recursos/iconos.svg#check"></use></svg><span class="opcion__principal">Recoger en el gimnasio</span><span class="opcion__detalle" data-js="recoger-detalle">Gratis · dirección y horario por confirmar</span></label></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="bloque-formulario" data-js="bloque-direccion">
+            <legend>Dirección</legend>
+            <div class="campo" data-campo>
+              <label class="campo__etiqueta" for="departamento">Departamento</label>
+              <div class="selector"><select class="entrada" id="departamento" name="departamento" autocomplete="address-level1"><option value="">Elija su departamento</option></select></div>
+            </div>
+            <div class="campo" data-campo>
+              <label class="campo__etiqueta" for="municipio">Municipio</label>
+              <div class="selector"><select class="entrada" id="municipio" name="municipio" autocomplete="address-level2" disabled><option value="">Primero elija el departamento</option></select></div>
+              <p class="visualmente-oculto" aria-live="polite" data-js="anuncio-municipios"></p>
+            </div>
+            <div class="campo" data-campo data-js="campo-zona" hidden>
+              <label class="campo__etiqueta" for="zona">Zona</label>
+              <div class="selector"><select class="entrada" id="zona" name="zona"><option value="">Elija su zona</option></select></div>
+            </div>
+            <div class="campo" data-campo>
+              <label class="campo__etiqueta" for="direccion">Dirección</label>
+              <input class="entrada" id="direccion" name="direccion" type="text" autocomplete="street-address" maxlength="200" aria-describedby="ayuda-direccion">
+              <p class="campo__ayuda" id="ayuda-direccion">Calle, avenida, número, colonia o residencial.</p>
+            </div>
+            <div class="campo" data-campo>
+              <label class="campo__etiqueta" for="referencias">Referencias (opcional)</label>
+              <input class="entrada" id="referencias" name="referencias" type="text" maxlength="200" aria-describedby="ayuda-referencias">
+              <p class="campo__ayuda" id="ayuda-referencias">Ej.: portón negro, frente a la tienda.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="bloque-formulario">
+            <legend>Facturación</legend>
+            <div class="campo" data-campo>
+              <label class="campo__etiqueta" for="nit">NIT</label>
+              <input class="entrada" id="nit" name="nit" type="text" value="CF" autocomplete="off" autocapitalize="characters" maxlength="15" aria-describedby="ayuda-nit">
+              <p class="campo__ayuda" id="ayuda-nit">Deje CF si no necesita factura con NIT.</p>
+            </div>
+            <div class="campo" data-campo data-js="campo-nombre-factura" hidden>
+              <label class="campo__etiqueta" for="nombre_factura">Nombre para la factura</label>
+              <input class="entrada" id="nombre_factura" name="nombre_factura" type="text" autocomplete="organization" maxlength="120">
+            </div>
+          </fieldset>
+
+          <fieldset class="bloque-formulario">
+            <legend>Notas del pedido</legend>
+            <div class="campo" data-campo>
+              <label class="campo__etiqueta" for="notas">Notas (opcional)</label>
+              <textarea class="entrada" id="notas" name="notas" maxlength="300" rows="3" aria-describedby="ayuda-notas contador-notas"></textarea>
+              <p class="campo__ayuda" id="ayuda-notas">No escriba datos de salud aquí.</p>
+              <p class="contador-caracteres" id="contador-notas" data-js="contador-notas">0 / 300</p>
+            </div>
+          </fieldset>
+
+          <div class="bloque-formulario">
+            <div class="casilla" data-campo>
+              <input type="checkbox" id="acepta_terminos" name="acepta_terminos" value="si" required>
+              <label for="acepta_terminos">Acepto los <a href="/terminos/">términos y condiciones</a> y la <a href="/privacidad/">política de privacidad</a>.</label>
+            </div>
+            <div class="casilla" data-campo>
+              <input type="checkbox" id="consentimiento_whatsapp" name="consentimiento_whatsapp" value="si" aria-describedby="ayuda-consentimiento">
+              <label for="consentimiento_whatsapp">Quiero recibir por WhatsApp, al teléfono que indiqué, la confirmación y el seguimiento de mi pedido (opcional).</label>
+            </div>
+            <p class="campo__ayuda" id="ayuda-consentimiento">Puede darse de baja cuando quiera respondiendo BAJA. Texto pendiente de revisión de Legal.</p>
+            <div class="formulario__envio">
+              <button class="boton boton--principal boton--grande boton--ancho" type="submit" data-js="boton-pagar" aria-disabled="true" aria-describedby="nota-pago">Pago en línea próximamente</button>
+              <p class="campo__ayuda" id="nota-pago">Estamos conectando el pago con tarjeta. Puede revisar sus datos; no se hará ningún cobro.</p>
+            </div>
+            <div class="aviso aviso--exito" data-js="aviso-pago" hidden>
+              <svg class="icono" aria-hidden="true" focusable="false"><use href="/recursos/iconos.svg#check"></use></svg>
+              <div class="aviso__cuerpo">
+                <p>Sus datos están completos. El pago en línea estará disponible pronto y no se hizo ningún cobro.</p>
+                <p><a class="enlace-suelto" data-js="whatsapp-enlace" data-mensaje="compra"><svg class="icono icono--sm" aria-hidden="true" focusable="false"><use href="/recursos/iconos.svg#chat"></use></svg><span>Envíenos su pedido por WhatsApp</span><span class="visualmente-oculto"> (se abre en WhatsApp)</span></a></p>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <aside aria-labelledby="titulo-resumen-pedido">
+          <details class="resumen-plegable">
+            <summary><span id="titulo-resumen-pedido">Ver resumen</span><span class="precio" data-js="resumen-pedido-total"></span></summary>
+            <section class="resumen" aria-label="Resumen del pedido"><div data-js="resumen-pedido"></div></section>
+          </details>
+        </aside>
+      </div>
+    </div>
   </main>
+  <footer class="pie pie--compra banda--dark">
+    <div class="contenedor pie__marca">
+      <img src="/recursos/marca/logo-negativo.svg" alt="StideGym" width="140" height="28">
+      <p><a href="/terminos/">Términos de venta</a> · <a href="/privacidad/">Aviso de privacidad</a></p>
+    </div>
+  </footer>
+  <div class="visualmente-oculto" role="status" aria-live="polite" data-js="anunciador"></div>
 </body>
 </html>

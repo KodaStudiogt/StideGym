@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-labelledby="titulo">
+  <title id="titulo">Ilustración de Opti-Women, 60 cápsulas</title>
+  <!-- Ilustración propia de Koda Studio para el catálogo de demostración de StideGym. Envase y etiqueta genéricos:
+       no reproduce el logotipo ni el diseño de ninguna marca real. Sustituir por la foto real del producto. -->
+  <rect x="150" y="96" width="100" height="42" rx="6" fill="#F4F2EE" stroke="#DCD8D0" stroke-width="2"/>
+  <rect x="160" y="102" width="3" height="30" rx="1.5" fill="#78736A" opacity="0.45"/><rect x="170" y="102" width="3" height="30" rx="1.5" fill="#78736A" opacity="0.45"/><rect x="180" y="102" width="3" height="30" rx="1.5" fill="#78736A" opacity="0.45"/><rect x="190" y="102" width="3" height="30" rx="1.5" fill="#78736A" opacity="0.45"/><rect x="200" y="102" width="3" height="30" rx="1.5" fill="#78736A" opacity="0.45"/><rect x="210" y="102" width="3" height="30" rx="1.5" fill="#78736A" opacity="0.45"/><rect x="220" y="102" width="3" height="30" rx="1.5" fill="#78736A" opacity="0.45"/><rect x="230" y="102" width="3" height="30" rx="1.5" fill="#78736A" opacity="0.45"/><rect x="240" y="102" width="3" height="30" rx="1.5" fill="#78736A" opacity="0.45"/>
+  <rect x="160" y="136" width="80" height="14" fill="#C2410C" opacity="0.85"/>
+  <path d="M160 150 H240 Q282 150 282 192 V322 Q282 344 260 344 H140 Q118 344 118 322 V192 Q118 150 160 150 Z" fill="#C2410C"/>
+  <rect x="118.0" y="188" width="164" height="132" rx="0" fill="#F4F2EE"/>
+  <text x="200" y="230.7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.5" fill="#15171C" fill-opacity="0.8" text-anchor="middle">MULTIVITAMÍNICO</text>
+  <text x="200" y="262.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21.9" font-weight="800" fill="#15171C" text-anchor="middle">Opti-Women</text>
+  <rect x="178" y="269.6" width="44" height="3" rx="1.5" fill="#15171C"/>
+  <text x="200" y="288.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="600" letter-spacing="1" fill="#15171C" text-anchor="middle">60 CÁPSULAS</text>
+  <g transform="rotate(-30 312 300)"><rect x="296" y="292" width="34" height="16" rx="8" fill="#15171C"/><rect x="313" y="292" width="17" height="16" rx="8" fill="#F4F2EE" stroke="#15171C" stroke-width="2"/></g>
+  <text x="388" y="390" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="0.5" fill="#57534C" text-anchor="end">Imagen ilustrativa</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-labelledby="titulo">
+  <title id="titulo">Ilustración de Nebula Hidrolizada, 2.2 kg · 57 serv.</title>
+  <!-- Ilustración propia de Koda Studio para el catálogo de demostración de StideGym. Envase y etiqueta genéricos:
+       no reproduce el logotipo ni el diseño de ninguna marca real. Sustituir por la foto real del producto. -->
+  <path d="M98 78 H302 Q310 78 310 86 L318 318 Q320 344 294 344 H106 Q80 344 82 318 L90 86 Q90 78 98 78 Z" fill="#15171C"/>
+  <rect x="92" y="98" width="216" height="8" rx="4" fill="#2A2D34"/>
+  <rect x="92" y="112" width="216" height="3" fill="#F4F2EE" opacity="0.9"/>
+  <path d="M90 92 l8 6 l-8 6 Z M310 92 l-8 6 l8 6 Z" fill="#E7E4DE"/>
+  <path d="M112 330 Q200 318 288 330" stroke="#2A2D34" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <rect x="108.0" y="150" width="184" height="150" rx="8" fill="#FF6B2C"/>
+  <text x="200" y="188.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.5" fill="#15171C" fill-opacity="0.8" text-anchor="middle">PROTEÍNA</text>
+  <text x="200" y="221.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22.9" font-weight="800" fill="#15171C" text-anchor="middle">Nebula</text>
+  <text x="200" y="246.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22.9" font-weight="800" fill="#15171C" text-anchor="middle">Hidrolizada</text>
+  <rect x="178" y="253.4" width="44" height="3" rx="1.5" fill="#F4F2EE"/>
+  <text x="200" y="272.4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="600" letter-spacing="1" fill="#15171C" text-anchor="middle">2.2 KG · 57 SERV.</text>
+  <text x="388" y="390" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="0.5" fill="#57534C" text-anchor="end">Imagen ilustrativa</text>
+</svg>
