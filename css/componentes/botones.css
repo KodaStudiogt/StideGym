@@ -1,0 +1,46 @@
+/* Botones (docs/ux.md §4.10, docs/marca.md §6.2). */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: var(--control-h);
+  padding: var(--space-8) var(--space-24);
+  border: var(--border-1) solid var(--color-transparent);
+  border-radius: var(--radius-sm);
+  background: var(--color-transparent);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast);
+}
+.boton--principal { background: var(--color-accent); color: var(--color-accent-contrast); }
+.boton--principal:hover { background: var(--color-text); }
+.boton--secundario { border-color: var(--color-text); }
+.boton--secundario:hover { background: var(--color-surface-alt); }
+.banda--dark .boton--secundario { color: var(--color-text-inverse); border-color: var(--color-text-inverse); }
+.banda--dark .boton--secundario:hover { background: var(--color-text); }
+.boton--sobre-acento { background: var(--color-text); color: var(--color-surface); }
+.boton--sobre-acento:hover { background: var(--color-band-dark); color: var(--color-text-inverse); }
+.boton--grande { min-height: var(--control-h-lg); }
+.boton--ancho { width: 100%; }
+.boton[aria-disabled="true"], .boton:disabled { opacity: 0.5; cursor: not-allowed; }
+.boton--principal[aria-disabled="true"]:hover, .boton--principal:disabled:hover { background: var(--color-accent); }
+.boton--secundario[aria-disabled="true"]:hover { background: var(--color-transparent); }
+.boton-texto {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--control-h-min);
+  padding: 0 var(--space-4);
+  border: 0;
+  background: var(--color-transparent);
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  font-weight: var(--weight-medium);
+}

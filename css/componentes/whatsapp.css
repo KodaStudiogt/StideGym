@@ -1,0 +1,42 @@
+/* Botón de WhatsApp, opción A aprobada: fondo Brasa y glifo genérico blanco (docs/marca.md §6.4). */
+.whatsapp-flotante {
+  position: fixed;
+  right: var(--space-16);
+  bottom: calc(var(--space-16) + env(safe-area-inset-bottom));
+  z-index: var(--z-whatsapp);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-width: var(--whatsapp-size);
+  height: var(--whatsapp-size);
+  padding: 0 var(--space-16);
+  border-radius: var(--radius-max);
+  background: var(--color-whatsapp-bg);
+  color: var(--color-whatsapp-glyph);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+  transition: bottom var(--duration-base);
+}
+.whatsapp-flotante__texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.whatsapp-flotante.es-deshabilitado { cursor: not-allowed; opacity: 0.85; }
+.whatsapp-flotante.es-deshabilitado .whatsapp-flotante__texto { position: static; width: auto; height: auto; clip-path: none; }
+.con-barra-fija .whatsapp-flotante { bottom: calc(var(--sticky-bar-h) + var(--space-16) + env(safe-area-inset-bottom)); }
+body:has(dialog[open]:modal) .whatsapp-flotante { display: none; }
+@media (min-width: 900px) {
+  .whatsapp-flotante { right: var(--space-32); bottom: var(--space-32); }
+  .whatsapp-flotante:hover .whatsapp-flotante__texto,
+  .whatsapp-flotante:focus-visible .whatsapp-flotante__texto { position: static; width: auto; height: auto; clip-path: none; }
+  .con-barra-fija .whatsapp-flotante { bottom: var(--space-32); }
+}
+
+.whatsapp-secundario { width: 100%; }
+@media (min-width: 900px) {
+  .whatsapp-secundario { width: auto; }
+  .ficha .whatsapp-secundario { width: 100%; }
+}
+.whatsapp-nota { margin-top: var(--space-8); color: var(--color-text-muted); font-size: var(--text-body-sm); line-height: 1.4; }
+.banda--accent .whatsapp-nota { color: var(--color-accent-contrast); }
+.es-deshabilitado { cursor: not-allowed; }
+a.boton.es-deshabilitado { opacity: 0.5; }
+a.enlace-suelto.es-deshabilitado { text-decoration: none; color: var(--color-text-muted); }

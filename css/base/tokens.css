@@ -140,3 +140,9 @@
     --duration-base: 0ms;
   }
 }
+
+/* ::backdrop no hereda de :root en todos los navegadores: se repiten aquí los tokens que usa. */
+::backdrop {
+  --palette-carbon-60: rgb(21 23 28 / 0.6);
+  --color-scrim: var(--palette-carbon-60);
+}

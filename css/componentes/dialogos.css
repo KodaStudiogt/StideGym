@@ -1,0 +1,77 @@
+/* Hojas inferiores, panel lateral, menú y filtros con <dialog> (docs/ux.md §3.2 y §4.10). */
+dialog.hoja {
+  width: 100%;
+  max-width: 100%;
+  max-height: 90dvh;
+  margin: auto 0 0;
+  padding: var(--space-20);
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--radius-max) var(--radius-max) 0 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+dialog.hoja::backdrop { background: var(--color-scrim); }
+.hoja--pantalla { height: 100dvh; max-height: 100dvh; border-radius: 0; margin: 0; }
+.hoja__cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  margin-bottom: var(--space-16);
+}
+.hoja__cabeza h2 { font-size: var(--text-h2); }
+.hoja__cabeza h2:focus { outline: none; }
+.hoja__cabeza h2:focus-visible { outline: var(--border-2) solid var(--color-focus); outline-offset: 2px; }
+.hoja__acciones { display: grid; gap: var(--space-8); margin-top: var(--space-20); }
+@media (min-width: 900px) {
+  dialog.hoja--lateral {
+    width: var(--panel-w);
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0 0 0 auto;
+    border-radius: 0;
+    padding: var(--space-24);
+  }
+}
+
+/* Agregado al carrito */
+.agregado { display: grid; grid-template-columns: 64px 1fr; gap: var(--space-12); align-items: start; }
+.agregado__miniatura { width: 64px; height: 64px; border-radius: var(--radius-md); background: var(--color-surface-alt); }
+.agregado__datos { display: grid; gap: var(--space-4); }
+.agregado__subtotal { margin-top: var(--space-16); display: flex; justify-content: space-between; gap: var(--space-12); padding-top: var(--space-12); border-top: var(--border-1) solid var(--color-border); }
+
+/* Filtros: hoja a pantalla completa en móvil; barra lateral (dialog abierto sin modal) en escritorio */
+.filtros__grupo { padding-block: var(--space-16); border-top: var(--border-1) solid var(--color-border); }
+.filtros__grupo:first-of-type { border-top: 0; }
+.filtros__grupo legend, .filtros__grupo summary { font-weight: var(--weight-bold); font-size: var(--text-body); }
+.filtros__grupo summary { display: flex; align-items: center; min-height: var(--control-h-min); cursor: pointer; }
+.filtros__pie {
+  position: sticky;
+  bottom: calc(-1 * var(--space-20));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  margin: var(--space-16) calc(-1 * var(--space-20)) calc(-1 * var(--space-20));
+  padding: var(--space-12) var(--space-20) calc(var(--space-12) + env(safe-area-inset-bottom));
+  border-top: var(--border-1) solid var(--color-border);
+  background: var(--color-surface);
+}
+@media (min-width: 900px) {
+  dialog.filtros[open]:not(:modal) {
+    position: static;
+    display: block;
+    width: auto;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    background: var(--color-transparent);
+  }
+  dialog.filtros:not(:modal) .hoja__cabeza,
+  dialog.filtros:not(:modal) .filtros__pie { display: none; }
+  dialog.filtros:not(:modal) .filtros__titulo-escritorio { display: block; }
+}
+.filtros__titulo-escritorio { display: none; margin-bottom: var(--space-8); }
