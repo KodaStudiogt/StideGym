@@ -411,9 +411,9 @@ El contador del icono del carrito no se anuncia por su cuenta: el nombre accesib
 
 ## 4. Sistema de diseño base
 
-Todos los valores viven como custom properties en un único `css/base/variables.css`. **Ningún otro CSS escribe hex.** Se usan dos capas:
+Todos los valores viven como custom properties en un único `css/base/tokens.css`. **Ningún otro CSS escribe hex.** Se usan dos capas:
 
-- `--palette-*`: valores crudos de la marca. Solo se definen en `variables.css` y nadie más los consume.
+- `--palette-*`: valores crudos de la marca. Solo se definen en `tokens.css` y nadie más los consume.
 - Tokens semánticos (`--color-*`, `--text-*`): son lo único que usan los componentes. Cuando llegue la marca, solo se rellena la capa `--palette-*` y se reasignan los semánticos.
 
 ### 4.1 Color

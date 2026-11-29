@@ -30,7 +30,7 @@ function notaPara(el) {
  * cuando cambia el mensaje (p. ej. al cambiar de variante en la ficha).
  * @param {HTMLAnchorElement} el
  * @param {string} mensaje
- * @param {{ flotante?: boolean }} [opciones]
+ * @param {{ flotante?: boolean, textoDeshabilitado?: string }} [opciones]
  */
 export function prepararWhatsApp(el, mensaje, opciones = {}) {
   const href = enlaceWhatsApp(mensaje);
@@ -46,6 +46,12 @@ export function prepararWhatsApp(el, mensaje, opciones = {}) {
   el.removeAttribute('target');
   el.setAttribute('aria-disabled', 'true');
   el.classList.add('es-deshabilitado');
+  if (opciones.textoDeshabilitado) {
+    // Enlaces compactos (cabecera de compra): el propio texto hace de nota.
+    const texto = el.querySelector('span:not(.visualmente-oculto)');
+    if (texto) texto.textContent = opciones.textoDeshabilitado;
+    return;
+  }
   if (opciones.flotante) {
     el.setAttribute('aria-label', 'WhatsApp próximamente: el número del gimnasio aún no está configurado');
     const texto = el.querySelector('.whatsapp-flotante__texto');

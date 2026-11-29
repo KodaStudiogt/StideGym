@@ -1,9 +1,16 @@
 // Formato de importes y textos.
 const FORMATO_GTQ = new Intl.NumberFormat('es-GT', { style: 'currency', currency: 'GTQ' });
 
-/** 24000 → «Q240.00». Recibe centavos enteros. */
+/**
+ * 125000 → «Q1,250.00» (docs/ux.md). Recibe centavos enteros.
+ * Algunas versiones de ICU separan el símbolo con un espacio («Q 1,250.00»): se quita para que el
+ * formato sea el mismo en todos los navegadores.
+ */
 export function formatearPrecio(centavos) {
-  return FORMATO_GTQ.format(centavos / 100);
+  return FORMATO_GTQ.formatToParts(centavos / 100)
+    .filter((parte) => !(parte.type === 'literal' && parte.value.trim() === ''))
+    .map((parte) => parte.value)
+    .join('');
 }
 
 /** «1 producto» / «3 productos». */

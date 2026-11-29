@@ -67,6 +67,7 @@
   min-height: var(--control-h-min);
   margin-inline: auto;
 }
+.cabecera__logo { flex: none; }
 .cabecera__logo img { width: auto; height: var(--logo-h-header); }
 .cabecera__nav { display: none; }
 .cabecera__nav ul { display: flex; gap: var(--space-8); list-style: none; padding: 0; }
@@ -81,11 +82,11 @@
 }
 .cabecera__nav a:hover { border-bottom-color: var(--color-border-strong); }
 .cabecera__nav a[aria-current="page"] { border-bottom-color: var(--color-text); }
-.cabecera__ayuda { margin-left: auto; }
+.cabecera__ayuda { margin-left: auto; text-align: right; line-height: 1.2; }
 .cabecera--compra .cabecera__logo { margin-inline: 0; }
 .cabecera__paso { display: none; }
 @media (min-width: 900px) {
-  .cabecera__menu { display: none; }
+  .cabecera .cabecera__menu { display: none; }
   .cabecera__logo { margin-inline: 0 auto; }
   .cabecera__logo img { height: var(--logo-h-header-lg); }
   .cabecera__nav { display: block; }

@@ -6,14 +6,113 @@
   <title>Pago no completado · StideGym</title>
   <meta name="description" content="El pago no se completó.">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#15171C">
+  <link rel="icon" href="/recursos/marca/isotipo.svg" type="image/svg+xml">
+  <link rel="preload" href="/recursos/fuentes/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/recursos/fuentes/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/base/tokens.css">
+  <link rel="stylesheet" href="/css/base/fuentes.css">
   <link rel="stylesheet" href="/css/base/reset.css">
+  <link rel="stylesheet" href="/css/base/base.css">
+  <link rel="stylesheet" href="/css/diseno/disposicion.css">
+  <link rel="stylesheet" href="/css/componentes/botones.css">
+  <link rel="stylesheet" href="/css/componentes/tarjetas.css">
+  <link rel="stylesheet" href="/css/componentes/avisos.css">
+  <link rel="stylesheet" href="/css/componentes/formularios.css">
+  <link rel="stylesheet" href="/css/componentes/dialogos.css">
+  <link rel="stylesheet" href="/css/componentes/whatsapp.css">
   <script type="module" src="/js/principal.js"></script>
 </head>
-<body>
+<body data-pagina="informativa">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <p class="aviso-demo" data-js="aviso-demo" hidden><span class="etiqueta">Catálogo de demostración</span> <span>Productos y precios provisionales; aún no se procesan pagos.</span></p>
+  <header class="cabecera">
+    <div class="contenedor cabecera__interior">
+      <button class="boton-icono cabecera__menu" type="button" data-js="boton-menu" aria-haspopup="dialog" aria-label="Abrir menú"><svg class="icono" aria-hidden="true" focusable="false"><use href="/recursos/iconos.svg#menu"></use></svg></button>
+      <a class="cabecera__logo" href="/"><img src="/recursos/marca/logo-horizontal.svg" alt="StideGym, ir al inicio" width="140" height="28"></a>
+      <nav class="cabecera__nav" aria-label="Principal"><ul><li><a class="etiqueta" href="/">Inicio</a></li><li><a class="etiqueta" href="/tienda/">Tienda</a></li><li><a class="etiqueta" href="/#objetivos">Objetivos</a></li><li><a class="etiqueta" href="/ayuda/">Ayuda</a></li></ul></nav>
+      <a class="boton-icono cabecera__carrito" href="/carrito/" data-js="enlace-carrito" aria-label="Carrito, 0 productos"><svg class="icono" aria-hidden="true" focusable="false"><use href="/recursos/iconos.svg#carrito"></use></svg><span class="contador-carrito" data-js="contador-carrito" aria-hidden="true" hidden></span></a>
+    </div>
+  </header>
+  <dialog class="hoja hoja--pantalla" data-js="dialogo-menu" aria-labelledby="menu-titulo">
+    <div class="hoja__cabeza">
+      <h2 id="menu-titulo" tabindex="-1" data-foco-inicial>Menú</h2>
+      <button class="boton-icono" type="button" data-js="cerrar-dialogo" aria-label="Cerrar menú"><svg class="icono" aria-hidden="true" focusable="false"><use href="/recursos/iconos.svg#cerrar"></use></svg></button>
+    </div>
+    <nav aria-label="Menú móvil">
+      <ul class="menu-lista">
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/tienda/">Tienda</a></li>
+        <li><a href="/#objetivos">Objetivos</a></li>
+        <li><a href="/ayuda/">Ayuda</a></li>
+        <li><a href="/carrito/">Carrito</a></li>
+      </ul>
+      <ul class="menu-lista menu-lista--secundaria">
+        <li><a href="/tienda/?categoria=proteinas">Proteínas</a></li>
+        <li><a href="/tienda/?categoria=creatinas">Creatinas</a></li>
+        <li><a href="/tienda/?categoria=pre-entrenos">Pre-entrenos</a></li>
+        <li><a href="/tienda/?categoria=aminoacidos">Aminoácidos</a></li>
+        <li><a href="/tienda/?categoria=vitaminas">Vitaminas y minerales</a></li>
+        <li><a href="/tienda/?categoria=quemadores">Quemadores</a></li>
+        <li><a href="/tienda/?categoria=snacks">Barras y snacks</a></li>
+        <li><a href="/tienda/?categoria=accesorios">Accesorios</a></li>
+      </ul>
+    </nav>
+  </dialog>
   <!-- TODO: Pago no completado (docs/ux.md 2.8): sin cobro, carrito conservado, reintento y ayuda por WhatsApp. -->
-  <main id="contenido">
-    <h1>Pago no completado · StideGym</h1>
+  <main id="contenido" tabindex="-1">
+    <div class="contenedor banda--compacta">
+      <div class="estado-vacio">
+        <h1>Pago no completado</h1>
+        <p class="texto-secundario">Esta página está en preparación.</p>
+        <div class="acciones"><a class="boton boton--principal" href="/tienda/">Ir a la tienda</a><a class="boton boton--secundario" href="/">Volver al inicio</a></div>
+      </div>
+    </div>
   </main>
+  <footer class="pie banda--dark">
+    <div class="contenedor">
+      <div class="pie__grupos">
+        <nav class="pie__grupo" aria-labelledby="pie-tienda">
+          <h2 id="pie-tienda">Tienda</h2>
+          <ul>
+            <li><a href="/tienda/?categoria=proteinas">Proteínas</a></li>
+            <li><a href="/tienda/?categoria=creatinas">Creatinas</a></li>
+            <li><a href="/tienda/?categoria=pre-entrenos">Pre-entrenos</a></li>
+            <li><a href="/tienda/?categoria=aminoacidos">Aminoácidos</a></li>
+            <li><a href="/tienda/?categoria=vitaminas">Vitaminas y minerales</a></li>
+            <li><a href="/tienda/?categoria=quemadores">Quemadores</a></li>
+            <li><a href="/tienda/?categoria=snacks">Barras y snacks</a></li>
+            <li><a href="/tienda/?categoria=accesorios">Accesorios</a></li>
+          </ul>
+        </nav>
+        <nav class="pie__grupo" aria-labelledby="pie-ayuda">
+          <h2 id="pie-ayuda">Ayuda</h2>
+          <ul>
+            <li><a href="/ayuda/">Preguntas frecuentes</a></li>
+            <li><a href="/ayuda/envios-y-devoluciones/">Envíos y devoluciones</a></li>
+            <li><a href="/carrito/">Su carrito</a></li>
+          </ul>
+        </nav>
+        <section class="pie__grupo" aria-labelledby="pie-gimnasio">
+          <h2 id="pie-gimnasio">Gimnasio</h2>
+          <p class="texto-secundario">Dirección por confirmar</p>
+          <p class="texto-secundario">Horario por confirmar</p>
+        </section>
+        <nav class="pie__grupo" aria-labelledby="pie-legal">
+          <h2 id="pie-legal">Legal</h2>
+          <ul>
+            <li><a href="/terminos/">Términos de venta</a></li>
+            <li><a href="/privacidad/">Aviso de privacidad</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="pie__marca">
+        <img src="/recursos/marca/logo-negativo.svg" alt="StideGym" width="140" height="28">
+        <p class="texto-secundario">© <span data-js="anio-actual">2026</span> StideGym</p>
+      </div>
+    </div>
+  </footer>
+  <a class="whatsapp-flotante" data-js="whatsapp-flotante" aria-label="Escríbanos por WhatsApp (se abre en WhatsApp)"><svg class="icono" aria-hidden="true" focusable="false"><use href="/recursos/iconos.svg#chat"></use></svg><span class="whatsapp-flotante__texto">WhatsApp</span></a>
+  <div class="visualmente-oculto" role="status" aria-live="polite" data-js="anunciador"></div>
 </body>
 </html>

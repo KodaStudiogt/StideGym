@@ -121,9 +121,9 @@ export async function resolverCarrito() {
     corregidas.push({ variante_id: guardada.variante_id, cantidad });
     lineas.push({ variante_id: guardada.variante_id, cantidad, producto, variante, agotada: false, subtotalCentavos: cantidad * variante.precioCentavos });
   }
-  const cambio = corregidas.length !== guardadas.length
-    || corregidas.some((l, i) => l.cantidad !== guardadas[i]?.cantidad || l.variante_id !== guardadas[i]?.variante_id);
-  if (cambio) guardar(corregidas);
+  // Se reescribe si algo cambió o si lo guardado no estaba en forma canónica (campos de más, como un precio).
+  const canonico = JSON.stringify({ v: VERSION, lineas: corregidas });
+  if (leerCrudo() !== null && leerCrudo() !== canonico) guardar(corregidas);
   const activas = lineas.filter((l) => !l.agotada);
   return {
     lineas,

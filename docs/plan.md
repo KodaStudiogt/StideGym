@@ -90,7 +90,7 @@ Navegador (sitio estático en Vercel: HTML + CSS + ES modules, sin build)
 
 ### Componentes
 
-- **Sitio estático en Vercel.** Sigue el estándar de Koda: HTML, CSS por capas y ES modules sin build, con los colores como tokens en `css/base/variables.css`, los `data-js` centralizados en un archivo de selectores y una CSP en `vercel.json` sin estilos ni scripts en línea. La CSP solo permite `connect-src` hacia Supabase y redirige a la pasarela con una navegación normal, no con un iframe ni con un script de la pasarela.
+- **Sitio estático en Vercel.** Sigue el estándar de Koda: HTML, CSS por capas y ES modules sin build, con los colores como tokens en `css/base/tokens.css`, los `data-js` centralizados en un archivo de selectores y una CSP en `vercel.json` sin estilos ni scripts en línea. La CSP solo permite `connect-src` hacia Supabase y redirige a la pasarela con una navegación normal, no con un iframe ni con un script de la pasarela.
 - **Supabase (Postgres)**, con estas tablas:
   - `productos`: nombre, marca, categoría, descripción, slug, fotos, etiquetas y publicado sí o no.
   - `variantes`: producto, sabor, tamaño, SKU, precio en centavos de quetzal, existencias y activa sí o no.

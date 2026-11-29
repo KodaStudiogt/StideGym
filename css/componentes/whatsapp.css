@@ -20,7 +20,21 @@
 }
 .whatsapp-flotante__texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .whatsapp-flotante.es-deshabilitado { cursor: not-allowed; opacity: 0.85; }
-.whatsapp-flotante.es-deshabilitado .whatsapp-flotante__texto { position: static; width: auto; height: auto; clip-path: none; }
+.whatsapp-flotante.es-deshabilitado .whatsapp-flotante__texto {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+@media (max-width: 599px) {
+  .whatsapp-flotante.es-deshabilitado { flex-direction: column; gap: var(--space-4); width: 96px; height: auto; min-height: var(--whatsapp-size); padding: var(--space-8) var(--space-4); text-align: center; line-height: 1.15; }
+  .whatsapp-flotante.es-deshabilitado .whatsapp-flotante__texto { white-space: normal; letter-spacing: 0; text-transform: none; font-family: var(--font-body); font-weight: var(--weight-bold); }
+}
 .con-barra-fija .whatsapp-flotante { bottom: calc(var(--sticky-bar-h) + var(--space-16) + env(safe-area-inset-bottom)); }
 body:has(dialog[open]:modal) .whatsapp-flotante { display: none; }
 @media (min-width: 900px) {

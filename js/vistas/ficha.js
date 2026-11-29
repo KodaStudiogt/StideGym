@@ -98,7 +98,7 @@ export function relacionados(productos) {
   if (!productos.length) return null;
   return crear('section', { clase: 'relacionados', atributos: { 'aria-labelledby': 'titulo-relacionados' } }, [
     crear('h2', { texto: 'También le puede interesar', atributos: { id: 'titulo-relacionados' } }),
-    crear('ul', { clase: 'desplazable' }, productos.map(tarjetaProducto)),
+    crear('ul', { clase: 'desplazable desplazable--escritorio-rejilla' }, productos.map(tarjetaProducto)),
   ]);
 }
 

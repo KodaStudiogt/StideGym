@@ -22,3 +22,6 @@ Thumbs.db
 *.log
 .idea/
 .vscode/
+
+# Grafo local de graphify (no forma parte del proyecto)
+graphify-out/

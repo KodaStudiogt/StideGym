@@ -1,0 +1,58 @@
+/* Catálogo con filtros (docs/ux.md §2.2). */
+.tienda { display: grid; gap: var(--space-16); }
+.tienda__cabeza { display: grid; gap: var(--space-4); }
+.tienda__barra {
+  position: sticky;
+  top: var(--header-h);
+  z-index: var(--z-sticky);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  margin-inline: calc(-1 * var(--space-16));
+  padding: var(--space-8) var(--space-16);
+  background: var(--color-bg);
+  border-bottom: var(--border-1) solid var(--color-border);
+}
+.tienda__barra .boton, .tienda__barra .entrada { min-height: var(--control-h-min); }
+.tienda__barra .entrada { padding-block: var(--space-8); }
+.tienda__orden { display: flex; align-items: center; gap: var(--space-8); }
+.tienda__orden .selector { flex: 1; }
+.tienda__orden-etiqueta { display: none; white-space: nowrap; }
+.chips { display: flex; gap: var(--space-8); overflow-x: auto; list-style: none; padding: 0 0 var(--space-4); }
+.chips li { flex: none; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--control-h-min);
+  padding: 0 var(--space-12);
+  border: var(--border-1) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
+}
+.chip:hover { border-color: var(--color-text); }
+.tienda__resultados { display: grid; gap: var(--space-16); align-content: start; }
+
+@media (min-width: 900px) {
+  .tienda {
+    grid-template-columns: var(--sidebar-filters) minmax(0, 1fr);
+    grid-template-areas: "filtros cabeza" "filtros resultados";
+    column-gap: var(--space-32);
+    row-gap: var(--space-16);
+    align-items: start;
+  }
+  .tienda__cabeza { grid-area: cabeza; grid-template-columns: 1fr auto; align-items: end; column-gap: var(--space-24); }
+  .tienda__cabeza h1 { grid-column: 1; }
+  .tienda__cabeza [data-js="tienda-conteo"] { grid-column: 1; }
+  .tienda .filtros { grid-area: filtros; position: sticky; top: calc(var(--header-h) + var(--space-24)); }
+  .tienda__resultados { grid-area: resultados; }
+  .tienda__barra { position: static; grid-column: 2; grid-row: 1 / span 2; display: block; margin: 0; padding: 0; border: 0; background: var(--color-transparent); }
+  .tienda__filtrar { display: none; }
+  .tienda__orden-etiqueta { display: inline; }
+}
+@media (max-width: 899px) {
+  .tienda__barra .selector .entrada { padding-inline: var(--space-12) var(--space-40); }
+  .tienda__barra .selector::after { right: var(--space-16); }
+}

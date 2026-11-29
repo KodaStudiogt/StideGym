@@ -28,7 +28,7 @@ Alcance, arquitectura y tareas: `docs/plan.md`. Rutas, pantallas y sistema de di
 6. **RLS siempre activa:** la clave pública solo lee productos publicados y variantes activas; nadie sin sesión lee ni escribe `pedidos` ni `eventos`.
 
 ## Diseño
-Sale de `docs/ux.md` (estructura, pantallas, tokens, accesibilidad WCAG 2.2 AA) y de la identidad del gimnasio en `marca/` (llegará en breve; hasta entonces los tokens usan la paleta gris provisional de `docs/ux.md` 4.1). Reglas: bandas a sangre, etiquetas mono en mayúsculas, radios ≤ 12 px, sin sombras ni degradados; trato de «usted».
+Sale de `docs/ux.md` (estructura, pantallas, tokens, accesibilidad WCAG 2.2 AA) y de la identidad del gimnasio en `marca/` y `docs/marca.md` (aprobada por el cliente: Carbón, Brasa y Chispa; Archivo, Inter y JetBrains Mono alojadas en `recursos/fuentes/`). Reglas: bandas a sangre, etiquetas mono en mayúsculas, radios ≤ 12 px, sin sombras ni degradados; trato de «usted».
 
 ## Cómo probar en local
 - **Sitio:** servir la raíz con cualquier servidor estático, por ejemplo `python3 -m http.server 8000` y abrir `http://localhost:8000/`. Ojo: un servidor local no aplica las cabeceras de `vercel.json` (CSP incluida) ni el rewrite de `/producto/<slug>/`; la CSP se comprueba en un preview de Vercel.

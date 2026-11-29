@@ -58,5 +58,4 @@
   .galeria { grid-column: span 7; }
   .ficha__compra { grid-column: span 5; position: sticky; top: calc(var(--header-h) + var(--space-24)); }
   .barra-fija { display: none; }
-  .relacionados .desplazable { grid-auto-columns: auto; }
 }
