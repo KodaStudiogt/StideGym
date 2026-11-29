@@ -10,10 +10,8 @@ export const ENTORNO = Object.freeze({
 // Número de WhatsApp Business del gimnasio, solo dígitos y con código de país (p. ej. '502XXXXXXXX').
 // Es un dato público (va en el enlace wa.me). Si estuviera vacío, los botones de WhatsApp
 // se mostrarían deshabilitados con una nota (js/vistas/whatsapp.js).
-// Número de prueba dado por el cliente el 2026-11-29; sustituir por el definitivo.
-// OJO: tiene 7 dígitos después del 502 y los números de Guatemala tienen 8. No se corrige aquí:
-// js/vistas/whatsapp.js avisa por consola en desarrollo mientras no tenga 8 dígitos.
-export const WHATSAPP_NUMERO = '5023343414';
+// Número de prueba dado por el cliente el 2026-11-29 (+502 5713 5607); sustituir por el definitivo.
+export const WHATSAPP_NUMERO = '50257135607';
 
 // Fuente del catálogo. 'demo' lee js/datos/catalogo-demo.js y muestra el aviso «Catálogo de demostración».
 // Cuando Supabase esté listo se cambia a 'supabase' (y se implementa la consulta en js/modelos/catalogo.js).
