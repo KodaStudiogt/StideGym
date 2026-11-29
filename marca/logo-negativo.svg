@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" width="320" height="64" role="img" aria-labelledby="logo-n-titulo">
   <title id="logo-n-titulo">StideGym</title>
   <!--
-    Logo negativo StideGym (horizontal) para fondos oscuros: band--dark (#15171C), pie, fotos oscuras con una zona lisa.
+    Logo negativo StideGym (horizontal) para fondos oscuros: band‑‑dark (#15171C), pie, fotos oscuras con una zona lisa.
     El archivo es transparente y su contenido es claro: si lo abre sobre blanco, el nombre no se ve. Es lo esperado.
     Propuesta de Diseño de marca, Koda Studio (v0.1, pendiente de aprobación del cliente).
 
     En negativo el isotipo va SIN placa: las dos barras se apoyan directamente sobre el fondo oscuro.
-      barra corta y nombre  #F4F2EE  --palette-tiza    (16.04:1 sobre #15171C)
-      barra larga           #FF6B2C  --palette-chispa  (6.31:1 sobre #15171C)
+      barra corta y nombre  #F4F2EE  ‑‑palette-tiza    (16.04:1 sobre #15171C)
+      barra larga           #FF6B2C  ‑‑palette-chispa  (6.31:1 sobre #15171C)
     Fondo mínimo admitido: cualquier color con luminancia igual o menor que #3A3D45 (la barra Chispa debe quedar a 3:1 o más).
 
     NOMBRE SIN CONFIRMAR: cambie el texto de <text id="nombre"> y el <title>.

@@ -6,9 +6,9 @@
     y la misma separación horizontal (6). La segunda barra es casi el doble de alta: el segundo paso es más largo.
     Uso: favicon (16 y 32 px), icono de app (180 px), avatar de WhatsApp (640 px; las barras caben en el recorte circular).
     Colores (tokens en marca/tokens.css):
-      placa       #15171C  --palette-carbon
-      barra corta #F4F2EE  --palette-tiza
-      barra larga #FF6B2C  --palette-chispa   (6.31:1 sobre la placa)
+      placa       #15171C  ‑‑palette-carbon
+      barra corta #F4F2EE  ‑‑palette-tiza
+      barra larga #FF6B2C  ‑‑palette-chispa   (6.31:1 sobre la placa)
     Si se corrige el nombre a «StrideGym», cambie solo el <title>.
   -->
   <rect width="64" height="64" rx="12" fill="#15171C"/>
