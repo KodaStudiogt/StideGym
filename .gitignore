@@ -25,3 +25,7 @@ Thumbs.db
 
 # Grafo local de graphify (no forma parte del proyecto)
 graphify-out/
+
+# Salidas de las skills de Claude Code
+.playwright-cli/
+.taste-skill/
