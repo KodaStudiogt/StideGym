@@ -322,4 +322,21 @@ do $$ begin
   assert not exists (select 1 from pg_proc p where pronamespace = 'public'::regnamespace and p.proname <> 'soy_admin'
                      and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute'))), 'sin execute para anon/authenticated';
 end $$;
+-- 17. Endurecimiento (migración 07): límites nulos rechazados y objetos nuevos cerrados
+set role service_role;
+select pruebas.falla($$select public.consumir_limite('crear-pago', repeat('cd', 32), null, 60)$$, 'PT422');
+select pruebas.falla($$select public.consumir_limite('crear-pago', repeat('cd', 32), 5, null)$$, 'PT422');
+reset role;
+create function public.prueba_futura() returns int language sql security definer set search_path = '' as 'select 1';
+create table public.prueba_futura_t (id int);
+create sequence public.prueba_futura_s;
+do $$ declare r text; begin
+  foreach r in array array['anon', 'authenticated'] loop
+    assert not has_function_privilege(r, 'public.prueba_futura()', 'execute'), 'función nueva cerrada para ' || r;
+    assert not has_table_privilege(r, 'public.prueba_futura_t', 'select, insert, update, delete, truncate'), 'tabla nueva cerrada para ' || r;
+    assert not has_sequence_privilege(r, 'public.prueba_futura_s', 'usage, select, update'), 'secuencia nueva cerrada para ' || r;
+  end loop;
+end $$;
+drop function public.prueba_futura(); drop table public.prueba_futura_t; drop sequence public.prueba_futura_s;
+
 select 'TODAS LAS PRUEBAS PASARON' as resultado;

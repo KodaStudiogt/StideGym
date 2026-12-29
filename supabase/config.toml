@@ -1,9 +1,27 @@
-# Configuración de Supabase CLI para StideGym.
-# La completa desarrollo-backend (supabase init / supabase link). No contiene secretos:
-# los secretos viven en `supabase secrets set` (remoto) y en supabase/functions/.env (local, ignorado por git).
+# Configuración de Supabase CLI para StideGym. No contiene secretos: viven en `supabase secrets set`
+# (remoto) y en supabase/functions/.env (local, ignorado por git).
+# Ojo: `supabase config push` sube al proyecto remoto lo que diga este archivo y, para lo que falte,
+# los valores por defecto de la CLI. Por eso lo sensible se escribe aquí aunque parezca obvio.
 project_id = "stidegym"
 
-# TODO (backend): webhook-pago la llama Recurrente sin JWT de Supabase y valida su propia firma,
-# así que probablemente necesite:
+[api]
+# Solo `public`; el esquema `privado` nunca se expone (S-49).
+schemas = ["public"]
+max_rows = 1000
+
+[auth]
+# S-44: registro cerrado. El valor por defecto de la CLI es true. Los administradores se invitan
+# desde el panel de Supabase y además deben estar en privado.administradores (S-45).
+enable_signup = false
+enable_anonymous_sign_ins = false
+# TODO (al crear los proyectos): site_url y additional_redirect_urls con la URL exacta de /admin/, sin comodines.
+
+[auth.mfa.totp]
+# S-46: MFA con aplicación de códigos.
+enroll_enabled = true
+verify_enabled = true
+
+# TODO (backend): al crear webhook-pago y whatsapp-webhook, añadir verify_jwt = false SOLO en esas dos.
+# Su única autenticación es la firma del proveedor, que se verifica sobre el cuerpo crudo (S-04, S-20):
 # [functions.webhook-pago]
 # verify_jwt = false
