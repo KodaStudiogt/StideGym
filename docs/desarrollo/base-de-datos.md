@@ -323,7 +323,10 @@ Las migraciones se aplicaron desde cero en un **Postgres 16 local de usar y tira
   - Una plantilla ya enviada no se repite.
 - `consumir_limite`: la sexta petición en un minuto se rechaza.
 - Anonimización y purga se ejecutan.
+- Migración 07 (2026-12-29): `consumir_limite` rechaza un máximo o una ventana nulos. Las funciones, tablas y secuencias nuevas de `public` nacen cerradas para `anon` y `authenticated`: **cada migración nueva debe conceder sus permisos de forma explícita**.
 - Auditoría: todas las tablas de `public` y `privado` con RLS activa y forzada. Todas las `security definer` con `search_path` fijo. Ninguna función de `public`, salvo `soy_admin`, es ejecutable por `anon` o `authenticated`.
+
+Para repetirlas: `PGHOST=localhost PGUSER=postgres supabase/tests/correr.sh` contra un Postgres local de usar y tirar. También corren en cada PR (`.github/workflows/seguridad.yml`).
 
 ## 10. Qué no se verificó
 

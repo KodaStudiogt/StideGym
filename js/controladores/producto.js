@@ -16,7 +16,8 @@ const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 function slugDeLaRuta() {
   const partes = window.location.pathname.split('/').filter(Boolean);
-  const candidato = partes[0] === 'producto' && partes[1] ? decodeURIComponent(partes[1]) : new URLSearchParams(window.location.search).get('producto');
+  // Sin decodeURIComponent: un slug válido no lleva «%», y una ruta mal codificada (/producto/%E0/) lanzaría un error.
+  const candidato = partes[0] === 'producto' && partes[1] ? partes[1] : new URLSearchParams(window.location.search).get('producto');
   return candidato && SLUG.test(candidato) && candidato.length <= 120 ? candidato : null;
 }
 
